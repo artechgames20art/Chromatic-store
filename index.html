@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Chromatic Store | Rim Watches</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>
+    <a class="brand" href="#"
+      ><img src="/logo.jpg" />CHROMATIC <em>STORE</em></a
+    >
+    <nav>
+      <a href="#">Home</a><a href="#shop">Shop Watches</a
+      ><a href="#about">About Us</a
+      ><a href="https://wa.me/923139364149">Contact</a>
+    </nav>
+    <aside>
+      <button id="find" aria-label="Search"><i data-lucide="search"></i></button
+      ><button id="bag" aria-label="Cart">
+        <i data-lucide="shopping-bag"></i><b id="count"></b>
+      </button>
+    </aside>
+  </header>
+  <main>
+    <div id="art"><img id="watch" src="/red.jpg" /></div>
+    <section>
+      <small>PERFORMANCE SERIES</small>
+      <h1>TIME IN<br /><em>MOTION.</em></h1>
+      <p>
+        Automotive-inspired watches with rotating rims.<br />Built for those who
+        live in the fast lane.
+      </p>
+      <a class="cta" href="#shop"
+        >Shop Collection <i data-lucide="arrow-right"></i
+      ></a>
+    </section>
+    <div class="scroll"><i data-lucide="mouse"></i> SCROLL TO EXPLORE</div>
+    <div class="controls">
+      <button id="prev" aria-label="Previous">
+        <i data-lucide="arrow-left"></i></button
+      ><strong id="num"></strong>
+      <div class="line"><div id="progress"></div></div>
+      03<button id="next" aria-label="Next">
+        <i data-lucide="arrow-right"></i>
+      </button>
+    </div>
+  </main>
+  <div class="perks">
+    <span><i data-lucide="truck"></i>Pakistan-wide Delivery</span
+    ><span><i data-lucide="banknote"></i>Cash on Delivery</span
+    ><span><i data-lucide="package-check"></i>Secure Packaging</span
+    ><span><i data-lucide="message-circle"></i>WhatsApp Support</span>
+  </div>
+  <article id="shop">
+    <small>THE COLLECTION</small>
+    <h2>SHOP <em>WATCHES</em></h2>
+    <input hidden id="query" type="search" placeholder="Search watches" />
+    <div id="grid"></div>
+  </article>
+  <article id="about">
+    <img src="/story.jpg" />
+    <div>
+      <small>ABOUT US</small>
+      <h2>CHROMATIC STORE</h2>
+      <p>
+        From spinning rims to classic dials, we bring car culture to your wrist.
+        Ask us for a close-up of your favourite watch before ordering.
+      </p>
+      <a class="cta" href="https://wa.me/923139364149">Chat on WhatsApp</a>
+      <a href="https://instagram.com/chromatic_1store">Instagram ↗</a>
+    </div>
+  </article>
+  <dialog>
+    <button id="closeBtn" aria-label="Close">×</button>
+    <div id="panel"></div>
+  </dialog>
+  <script type="module" src="/main.js"></script>
+</html>
