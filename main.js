@@ -66,12 +66,12 @@ function render() {
     if (!name.toLowerCase().includes(query.value.toLowerCase().trim())) return;
     const item = document.createElement("button");
     item.className = "hide";
-    item.innerHTML = `<img src=/${i}.jpg>${name}<h3>${money(prices[i])}　＋</h3>`;
+    item.innerHTML = `<img src=/${i}.jpg alt="${name}">${name}<h3>${money(prices[i])}　＋</h3>`;
     grid.append(item);
     observer.observe(item);
     item.onclick = () => {
       openPanel(
-        `<h2>${name}</h2><img src=/${i}.jpg><h3>${money(prices[i])}</h3><button class=cta>Add to Cart</button>`,
+        `<h2>${name}</h2><img src=/${i}.jpg alt="${name}"><h3>${money(prices[i])}</h3><button class=cta>Add to Cart</button>`,
       );
       panel.querySelector("button").onclick = () => change(i, 1);
     };
