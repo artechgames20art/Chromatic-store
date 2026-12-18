@@ -399,3 +399,9 @@ pre {
     font-size: 40px;
   }
 }
+.brand,.brand em{font:800 clamp(14px,1.5vw,21px) Manrope;letter-spacing:.11em}
+.brand div{background:linear-gradient(#fff 15%,#b1b3b6 52%,#fff 64%);background-clip:text;color:transparent}
+.brand em{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.55em;color:#dfbcae;margin:2px 0 0}
+.brand em:before,.brand em:after{content:'';height:1px;background:#ac8070;flex:1}
+.brand img{width:clamp(38px,5vw,56px)}
+@media(max-width:370px){header{padding:0 3%}aside{gap:0}}
