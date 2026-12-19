@@ -69,12 +69,7 @@ function render() {
     item.innerHTML = `<img src=/${i}.jpg alt="${name}">${name}<h3>${money(prices[i])}　＋</h3>`;
     grid.append(item);
     observer.observe(item);
-    item.onclick = () => {
-      openPanel(
-        `<h2>${name}</h2><img src=/${i}.jpg alt="${name}"><h3>${money(prices[i])}</h3><button class=cta>Add to Cart</button>`,
-      );
-      panel.querySelector("button").onclick = () => change(i, 1);
-    };
+    item.onclick = () => detail(i);
   });
   if (!grid.children.length) grid.textContent = "No watches found.";
 }
@@ -101,60 +96,223 @@ function change(i, d) {
   save();
   bag.onclick();
 }
-bag.onclick = () => {
-  const total = cart.reduce((a, b, i) => a + b * prices[i], 0);
-  if (!total)
-    return openPanel(
-      "<h2>Your cart is empty</h2><a class=cta href=#shop onclick=\"this.closest('dialog').close()\">Shop Watches</a>",
-    );
+const wa = "https://wa.me/923139364149?text=";
+const subtotal = (items) => items.reduce((sum, q, i) => sum + q * prices[i], 0);
+const photo = (i) => `<img src="/${i}.jpg" alt="${products[i]}">`;
+const steps = (q) =>
+  `<div class=steps><button aria-label="Decrease quantity">−</button><output>${q}</output><button aria-label="Increase quantity">+</button></div>`;
+function detail(i, q = 1) {
   openPanel(
-    "<h2>Your Cart</h2>" +
-      cart
-        .map((q, i) =>
-          q
-            ? `<div class=row>${products[i]}<br>${money(q * prices[i])}<div><button data-i=${i}>−</button> ${q} <button data-i=${i}>+</button></div></div>`
-            : "",
-        )
-        .join("") +
-      `<h3>Subtotal: ${money(total)}</h3><p>Cash on delivery · Delivery charges confirmed on WhatsApp</p><button class=cta>Checkout</button>`,
+    `<div class=product><div class=portrait>${photo(i)}</div><div class=info><small>${i === 3 ? "CLASSIC" : "PERFORMANCE"} SERIES</small><h2>${products[i]}</h2><h3>${money(prices[i])}</h3><p>${i === 3 ? "A silver-tone bracelet frames a cream dial with contrasting burgundy subdials." : "A rotating wheel-inspired dial with " + ["red", "yellow", "green"][i] + " brake accents and a black metal bracelet."}</p><div class=row>Quantity ${steps(q)}</div><div class=actions><button class=outline>Add to Cart</button><button class=cta>Buy Now</button></div><p>Delivery across Pakistan · COD or advance<br>Delivery fee confirmed before dispatch.</p><a href="${wa + encodeURIComponent("Please send actual photos and sizing for " + products[i])}">Ask for real photos & sizing ↗</a></div></div>`,
   );
-  panel
-    .querySelectorAll("[data-i]")
-    .forEach(
-      (btn) =>
-        (btn.onclick = () =>
-          change(+btn.dataset.i, btn.textContent === "+" ? 1 : -1)),
+  const [minus, plus, add, buy] = panel.querySelectorAll("button");
+  function update() {
+    minus.disabled = q === 1;
+    plus.disabled = q >= 99;
+    panel.querySelector("output").textContent = q;
+    buy.textContent = "Buy Now · " + money(q * prices[i]);
+    add.disabled = q + cart[i] > 99;
+    add.textContent = add.disabled ? "Cart limit: 99" : "Add to Cart";
+  }
+  minus.onclick = () => {
+    q--;
+    update();
+  };
+  plus.onclick = () => {
+    q++;
+    update();
+  };
+  update();
+  add.onclick = () => change(i, q);
+  buy.onclick = () =>
+    checkout(
+      products.map((_, j) => (i === j ? q : 0)),
+      () => detail(i, q),
     );
-  panel.lastChild.onclick = () => {
-    openPanel(
-      `<h2>Delivery Details</h2><form><input required placeholder="Full name"><input required type=tel pattern="[+]?[0-9]{10,13}" placeholder="Phone e.g. 03123456789"><input required placeholder=City><textarea required placeholder="Complete address"></textarea><button class=cta>Generate Receipt</button></form>`,
-    );
-    panel.querySelector("form").onsubmit = (e) => {
-      e.preventDefault();
-      const fields = [...panel.querySelectorAll("input,textarea")].map((el) =>
-        el.value.trim(),
-      );
-      if (fields.includes("")) return alert("Please complete all fields");
-      const text =
-        `Chromatic Store • Order #${Date.now()}\n${new Date().toLocaleDateString("en-GB")}\n\n` +
-        cart
-          .map((q, i) =>
-            q ? `${products[i]} × ${q}: ${money(q * prices[i])}\n` : "",
-          )
-          .join("") +
-        `\nSubtotal: ${money(total)}\nCash on delivery\nDelivery charges pending confirmation\n\nShip to:\n${fields.join("\n")}`;
-      openPanel(
-        "<h2>Order Receipt</h2><pre></pre><p>Tap Send in WhatsApp to submit your order.</p><a class=cta target=_blank>Send via WhatsApp ↗</a><button>Download</button>",
-      );
-      panel.querySelector("pre").textContent = text;
-      panel.querySelector("a").href =
-        "https://wa.me/923139364149?text=" + encodeURIComponent(text);
-      panel.lastChild.onclick = () => {
-        const a = document.createElement("a");
-        a.download = "Chromatic-receipt.txt";
-        a.href = "data:text/plain;charset=utf-8," + encodeURIComponent(text);
-        a.click();
-      };
-    };
+}
+bag.onclick = () => {
+  openPanel(
+    `<h2>Your Cart</h2>` +
+      (subtotal(cart)
+        ? cart
+            .map((q, i) =>
+              q
+                ? `<div class="row entry" data-id=${i}>${photo(i)}<div>${products[i]}<br>${money(q * prices[i])}</div>${steps(q)}</div>`
+                : "",
+            )
+            .join("") +
+          `<h3>Subtotal · ${money(subtotal(cart))}</h3><button class=cta>Checkout →</button>`
+        : `<p>Your cart is empty.</p>`) +
+      `<button class=continue>Continue shopping</button>`,
+  );
+  panel.querySelectorAll(".entry").forEach((el) => {
+    const i = Number(el.dataset.id),
+      [minus, plus] = el.querySelectorAll("button");
+    minus.onclick = () => change(i, -1);
+    plus.onclick = () => change(i, 1);
+    plus.disabled = cart[i] >= 99;
+  });
+  if (subtotal(cart))
+    panel.querySelector(".cta").onclick = () =>
+      checkout([...cart], bag.onclick);
+  panel.querySelector(".continue").onclick = () => {
+    modal.close();
+    shop.scrollIntoView();
   };
 };
+function checkout(items, back) {
+  const lines = items.flatMap((q, i) =>
+    q
+      ? [
+          `${products[i]} × ${q} @ ${money(prices[i])} = ${money(q * prices[i])}`,
+        ]
+      : [],
+  );
+  openPanel(
+    `<button class=back>← Back</button><h2>Checkout</h2>${lines.join("<br>")}<h3>Subtotal · ${money(subtotal(items))}</h3><form><label>Full name<input name=customer required maxlength=45 pattern=".*\\S.*" autocomplete=name></label><label>Mobile number<input type=tel name=phone required pattern="(0|\\+?92)3[0-9]{9}" placeholder="03XXXXXXXXX" autocomplete=tel></label><label>City<input name=city required maxlength=36 pattern=".*\\S.*"></label><label>Delivery address<textarea name=address required maxlength=160 placeholder="House, street, area and landmark"></textarea></label><label>Order notes (optional)<input name=notes maxlength=90></label><fieldset><legend>Payment method</legend><label><input type=radio name=payment value="Cash on delivery" checked>Cash on delivery</label><label><input type=radio name=payment value="Advance payment">Advance payment</label></fieldset><p>Delivery fee and final amount will be confirmed on WhatsApp. For advance payment, request account details before paying.</p><button class=cta>Generate receipt & open WhatsApp ↗</button></form>`,
+  );
+  panel.querySelector(".back").onclick = back;
+  panel.querySelector("form").onsubmit = (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    if (!data.address.trim()) return alert("Please enter your address.");
+    receipt(data, items, lines);
+  };
+}
+function receipt(d, items, lines) {
+  const id = "CS-" + Date.now().toString(36).toUpperCase(),
+    date = new Date().toLocaleDateString("en-GB"),
+    total = money(subtotal(items));
+  const delivery = [
+    d.customer,
+    d.phone,
+    d.address,
+    d.city,
+    d.notes && "Notes: " + d.notes,
+  ].filter(Boolean);
+  const message = [
+    "*Chromatic Store | Order request*",
+    id + " • " + date,
+    ...lines,
+    "Subtotal: " + total,
+    "Delivery fee: to confirm",
+    "Payment: " + d.payment + " (unpaid)",
+    ...delivery,
+    d.payment === "Advance payment"
+      ? "Please confirm total and send payment details."
+      : "Please confirm my order and total.",
+  ].join("\n");
+  const url = wa + encodeURIComponent(message);
+  openPanel(
+    `<h2>Order receipt</h2><p>Tap Send in WhatsApp to submit your order. To attach a file, share it separately with 03139364149.</p><a class=cta target=_blank rel=noopener href="${url}">Open WhatsApp ↗</a><div class=paper></div><div class=files>Preparing files…</div>`,
+  );
+  const box = panel.querySelector(".paper"),
+    files = panel.querySelector(".files");
+  window.open(url, "_blank", "noopener");
+  const canvas = document.createElement("canvas");
+  canvas.width = 1000;
+  canvas.height = 3200;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "white";
+  ctx.fillRect(0, 0, 1000, 3200);
+  ctx.fillStyle = "#101013";
+  ctx.fillRect(0, 0, 1000, 186);
+  let y = 86;
+  function text(value, size = 30, color = "#202027", x = 58) {
+    ctx.font = `bold ${size}px Arial`;
+    ctx.fillStyle = color;
+    let line = "";
+    for (const ch of value.replace(/\s+/g, " ")) {
+      if (ctx.measureText(line + ch).width > 940 - x) {
+        ctx.fillText(line, x, y);
+        y += size + 14;
+        line = "";
+      }
+      line += ch;
+    }
+    ctx.fillText(line, x, y);
+    y += size + 14;
+  }
+  const logo = document.querySelector(".brand img");
+  if (logo.naturalWidth) ctx.drawImage(logo, 50, 32, 112, 116);
+  text("CHROMATIC STORE", 46, "white", 190);
+  text("ORDER REQUEST   /   " + id, 26, "#ff7777", 190);
+  y = 251;
+  text(date + "     •     AWAITING CONFIRMATION", 26, "#ba2027");
+  function heading(label) {
+    y += 14;
+    ctx.fillStyle = "#ddd";
+    ctx.fillRect(58, y, 882, 2);
+    y += 56;
+    text(label, 25, "#b52129");
+  }
+  heading("DELIVER TO");
+  delivery.forEach((v) => text(v));
+  heading("ORDER DETAILS");
+  lines.forEach((v) => text(v));
+  heading("PAYMENT");
+  text("Subtotal     " + total, 40);
+  text(d.payment + "  •  Unpaid");
+  text("Delivery fee and final total to be confirmed.", 26);
+  heading("CHROMATIC STORE   /   0313 9364149");
+  text("Order request only. Not proof of payment.", 24);
+  const page = document.createElement("canvas");
+  page.width = 1000;
+  page.height = y + 30;
+  page.getContext("2d").drawImage(canvas, 0, 0);
+  box.append(page);
+  page.toBlob(async (blob) => {
+    files.replaceChildren();
+    if (!blob) {
+      files.textContent = "Unable to create receipt file.";
+      return;
+    }
+    function offer(file, kind) {
+      const button = document.createElement("button");
+      button.className = "outline";
+      button.textContent = "Download " + kind;
+      button.onclick = () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(file);
+        a.download = file.name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      };
+      files.append(button);
+      if (navigator.canShare?.({ files: [file] })) {
+        const share = button.cloneNode();
+        share.textContent = "Share " + kind;
+        share.onclick = async () => {
+          try {
+            await navigator.share({ files: [file] });
+          } catch (err) {
+            if (err.name !== "AbortError")
+              alert("Download the file and attach it in WhatsApp.");
+          }
+        };
+        files.append(share);
+      }
+    }
+    offer(new File([blob], id + ".png", { type: "image/png" }), "PNG");
+    try {
+      const { jsPDF } = await import("jspdf");
+      const pdf = new jsPDF({ unit: "pt", format: [500, page.height / 2] });
+      pdf.addImage(
+        page.toDataURL("image/jpeg", 0.96),
+        "JPEG",
+        0,
+        0,
+        500,
+        page.height / 2,
+      );
+      offer(
+        new File([pdf.output("blob")], id + ".pdf", {
+          type: "application/pdf",
+        }),
+        "PDF",
+      );
+    } catch {
+      files.append("PDF unavailable. Please use PNG.");
+    }
+  }, "image/png");
+}
