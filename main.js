@@ -169,7 +169,7 @@ function checkout(items, back) {
       : [],
   );
   openPanel(
-    `<button class=back>← Back</button><h2>Checkout</h2>${lines.join("<br>")}<h3>Subtotal · ${money(subtotal(items))}</h3><form><label>Full name<input name=customer required maxlength=45 pattern=".*\\S.*" autocomplete=name></label><label>Mobile number<input type=tel name=phone required pattern="(0|\\+?92)3[0-9]{9}" placeholder="03XXXXXXXXX" autocomplete=tel></label><label>City<input name=city required maxlength=36 pattern=".*\\S.*"></label><label>Delivery address<textarea name=address required maxlength=160 placeholder="House, street, area and landmark"></textarea></label><label>Order notes (optional)<input name=notes maxlength=90></label><fieldset><legend>Payment method</legend><label><input type=radio name=payment value="Cash on delivery" checked>Cash on delivery</label><label><input type=radio name=payment value="Advance payment">Advance payment</label></fieldset><p>Delivery fee and final amount will be confirmed on WhatsApp. For advance payment, request account details before paying.</p><button class=cta>Generate receipt & open WhatsApp ↗</button></form>`,
+    `<button class=back>← Back</button><h2>Checkout</h2>${lines.join("<br>")}<h3>Subtotal · ${money(subtotal(items))}</h3><form><label>Full name<input name=customer required maxlength=45 pattern=".*\\S.*" autocomplete=name></label><label>Mobile number<input type=tel name=phone required pattern="(0|\\+?92)3[0-9]{9}" placeholder="03XXXXXXXXX" autocomplete=tel></label><label>City<input name=city required maxlength=36 pattern=".*\\S.*"></label><label>Delivery address<textarea name=address required maxlength=160 placeholder="House, street, area and landmark"></textarea></label><label>Order notes (optional)<input name=notes maxlength=90></label><fieldset><legend>Payment method</legend><label><input type=radio name=payment value="Cash on delivery" checked>Cash on delivery</label><label><input type=radio name=payment value="Advance payment">Advance payment</label></fieldset><p>Delivery fee and final amount will be confirmed on WhatsApp. For advance payment, request account details before paying.</p><button class=cta>Confirm Order</button></form>`,
   );
   panel.querySelector(".back").onclick = back;
   panel.querySelector("form").onsubmit = (e) => {
@@ -184,20 +184,21 @@ function receipt(d, items, lines) {
     date = new Date().toLocaleDateString("en-GB"),
     total = money(subtotal(items));
   const delivery = [
-    d.customer,
-    d.phone,
-    d.address,
-    d.city,
-    d.notes && "Notes: " + d.notes,
-  ].filter(Boolean);
+    ["Name", d.customer],
+    ["Phone", d.phone],
+    ["City", d.city],
+    ["Address", d.address],
+    ["Notes", d.notes],
+  ].filter(([, value]) => value.trim());
   const message = [
     "*Chromatic Store | Order request*",
-    id + " • " + date,
+    `Order ID: ${id} • Date: ${date}`,
     ...lines,
     "Subtotal: " + total,
     "Delivery fee: to confirm",
     "Payment: " + d.payment + " (unpaid)",
-    ...delivery,
+    "\n*Delivery details*",
+    ...delivery.map(([label, value]) => `${label}: ${value.trim()}`),
     d.payment === "Advance payment"
       ? "Please confirm total and send payment details."
       : "Please confirm my order and total.",
@@ -236,9 +237,9 @@ function receipt(d, items, lines) {
   const logo = document.querySelector(".brand img");
   if (logo.naturalWidth) ctx.drawImage(logo, 50, 32, 112, 116);
   text("CHROMATIC STORE", 46, "white", 190);
-  text("ORDER REQUEST   /   " + id, 26, "#ff7777", 190);
+  text("ORDER ID: " + id, 26, "#ff7777", 190);
   y = 251;
-  text(date + "     •     AWAITING CONFIRMATION", 26, "#ba2027");
+  text("Date: " + date + "     •     AWAITING CONFIRMATION", 26, "#ba2027");
   function heading(label) {
     y += 14;
     ctx.fillStyle = "#ddd";
@@ -247,12 +248,19 @@ function receipt(d, items, lines) {
     text(label, 25, "#b52129");
   }
   heading("DELIVER TO");
-  delivery.forEach((v) => text(v));
+  delivery.forEach(([label, value]) => {
+    ctx.font = "bold 28px Arial";
+    ctx.fillStyle = "#60606a";
+    ctx.fillText(`${label}:`, 58, y);
+    text(value.trim(), 30, "#202027", 230);
+    y += 8;
+  });
   heading("ORDER DETAILS");
   lines.forEach((v) => text(v));
   heading("PAYMENT");
   text("Subtotal     " + total, 40);
-  text(d.payment + "  •  Unpaid");
+  text("Method: " + d.payment);
+  text("Status: Unpaid");
   text("Delivery fee and final total to be confirmed.", 26);
   heading("CHROMATIC STORE   /   0313 9364149");
   text("Order request only. Not proof of payment.", 24);
