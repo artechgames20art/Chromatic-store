@@ -439,11 +439,6 @@ pre {
 body:has(dialog[open]) {
   overflow: hidden;
 }
-dialog:has(.product) {
-  width: min(1130px, 97%);
-  padding: 0;
-  background: #0e0e10;
-}
 #closeBtn {
   position: sticky;
   top: 0;
@@ -458,11 +453,6 @@ dialog:has(.product) {
   display: grid;
   grid-template-columns: 52% 48%;
   width: 100%;
-}
-dialog:has(.product) #closeBtn {
-  position: absolute;
-  right: 14px;
-  top: 14px;
 }
 .portrait img {
   max-height: none;
@@ -596,5 +586,130 @@ dialog .cta {
   }
   .entry img {
     width: 40px;
+  }
+}
+.perks[hidden] {
+  display: none;
+}
+main.watchPage {
+  display: block;
+  height: auto;
+  overflow: visible;
+  background: #090909;
+  padding: 0 5% 5%;
+  max-width: 1800px;
+  margin: auto;
+}
+.crumb {
+  padding: 25px 0;
+  color: #999;
+  font-size: 14px;
+}
+.crumb a {
+  color: white;
+}
+.watchPage .portrait {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  padding: 0;
+  cursor: zoom-in;
+  width: 100%;
+  background: #111;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.watchPage .portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  transition: transform 0.6s;
+}
+.portrait:hover img {
+  transform: scale(1.07);
+}
+.portrait div {
+  position: absolute;
+  bottom: 18px;
+  left: 20px;
+  background: #000b;
+  padding: 10px 16px;
+  border-radius: 40px;
+  color: white;
+  font-size: 13px;
+}
+.watchPage .info {
+  padding: 5% 3% 0 10%;
+}
+.info h1 {
+  font-size: clamp(48px, 5vw, 90px);
+  line-height: 1;
+  margin: 16px 0;
+  text-transform: uppercase;
+}
+.finish {
+  margin: 22px 0;
+}
+.finish img {
+  width: 68px;
+  border-radius: 8px;
+  display: block;
+}
+.finish a {
+  display: inline-block;
+  border: 1px solid #444;
+  border-radius: 10px;
+  margin: 14px 10px 0 0;
+  padding: 2px;
+}
+.finish .chosen,
+.finish a:hover {
+  border-color: var(--r);
+}
+.info details {
+  border-top: 1px solid #333;
+  padding: 19px 0;
+}
+.info details:first-of-type {
+  margin-top: 26px;
+}
+summary {
+  cursor: pointer;
+}
+.info > a {
+  color: #ff6767;
+}
+dialog:has(.zoom) {
+  width: min(1100px, 98%);
+  padding: 0;
+}
+.zoom img {
+  display: block;
+  max-height: none;
+}
+.zoom {
+  clear: both;
+}
+#grid.related {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 760px) {
+  .watchPage .portrait {
+    position: relative;
+    top: auto;
+  }
+  .watchPage .info {
+    padding: 28px 0;
+  }
+  .watchPage .actions {
+    z-index: 1;
+  }
+  .crumb {
+    font-size: 12px;
+    padding: 16px 0;
+  }
+  #grid.related {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

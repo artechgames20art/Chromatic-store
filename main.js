@@ -51,6 +51,7 @@ show(0);
 prev.onclick = () => show(slide - 1);
 next.onclick = () => show(slide + 1);
 function tilt(x = 0) {
+  if (current >= 0) return;
   art.style.transform = `perspective(950px) rotateY(${x * 22}deg) rotate(${scrollY * 0.035}deg)`;
 }
 onpointermove = (e) => tilt(e.clientX / innerWidth - 0.5);
@@ -60,6 +61,10 @@ const observer = new IntersectionObserver((entries) =>
     if (e.isIntersecting) e.target.classList.remove("hide");
   }),
 );
+const paths = products.map(
+  (name) => "/products/" + name.toLowerCase().replaceAll(" ", "-"),
+);
+const current = paths.indexOf(location.pathname.replace(/\/$/, ""));
 function render() {
   grid.replaceChildren();
   products.forEach((name, i) => {
@@ -69,7 +74,7 @@ function render() {
     item.innerHTML = `<img src=/${i}.jpg alt="${name}">${name}<h3>${money(prices[i])}　＋</h3>`;
     grid.append(item);
     observer.observe(item);
-    item.onclick = () => detail(i);
+    item.onclick = () => location.assign(paths[i]);
   });
   if (!grid.children.length) grid.textContent = "No watches found.";
 }
@@ -102,14 +107,23 @@ const photo = (i) => `<img src="/${i}.jpg" alt="${products[i]}">`;
 const steps = (q) =>
   `<div class=steps><button aria-label="Decrease quantity">−</button><output>${q}</output><button aria-label="Increase quantity">+</button></div>`;
 function detail(i, q = 1) {
-  openPanel(
-    `<div class=product><div class=portrait>${photo(i)}</div><div class=info><small>${i === 3 ? "CLASSIC" : "PERFORMANCE"} SERIES</small><h2>${products[i]}</h2><h3>${money(prices[i])}</h3><p>${i === 3 ? "A silver-tone bracelet frames a cream dial with contrasting burgundy subdials." : "A rotating wheel-inspired dial with " + ["red", "yellow", "green"][i] + " brake accents and a black metal bracelet."}</p><div class=row>Quantity ${steps(q)}</div><div class=actions><button class=outline>Add to Cart</button><button class=cta>Buy Now</button></div><p>Delivery across Pakistan · COD or advance<br>Delivery fee confirmed before dispatch.</p><a href="${wa + encodeURIComponent("Please send actual photos and sizing for " + products[i])}">Ask for real photos & sizing ↗</a></div></div>`,
-  );
-  const [minus, plus, add, buy] = panel.querySelectorAll("button");
+  document.title = products[i] + " | Chromatic Store";
+  document.querySelector(".perks").hidden = true;
+  const page = document.querySelector("main");
+  page.className = "watchPage";
+  const colors = ["Racing Red", "Velocity Yellow", "Emerald Green", "Silver"];
+  page.innerHTML = `<div class=crumb><a href="/#shop">← All watches</a> &nbsp; / &nbsp; ${products[i]}</div><div class=product><button class=portrait aria-label="Zoom product photo">${photo(i)}<div>＋ &nbsp; Click to zoom</div></button><div class=info><small>${i === 3 ? "CLASSIC" : "PERFORMANCE"} SERIES</small><h1>${products[i]}</h1><h3>${money(prices[i])}</h3><p>${i === 3 ? "A silver-tone bracelet frames a cream dial with contrasting burgundy subdials." : "A rotating wheel-inspired dial with " + ["red", "yellow", "green"][i] + " brake accents and a black metal bracelet."}</p><div class=finish>Finish — ${colors[i]}<div>${colors.map((color, j) => (i === 3 || j === 3 ? "" : `<a href="${paths[j]}" aria-label="${color}" class="${i === j ? "chosen" : ""}">${photo(j)}</a>`)).join("")}</div></div><div class=row>Quantity ${steps(q)}</div><div class=actions><button class=outline>Add to Cart</button><button class=cta>Buy Now</button></div><p>Delivery across Pakistan · COD or advance<br>Delivery fee confirmed before dispatch.</p><a href="${wa + encodeURIComponent("Please send actual photos and sizing for " + products[i])}">Ask for real photos & sizing ↗</a>
+  <details><summary>Watch details</summary><p>${i === 3 ? "Silver-tone bracelet · Cream dial · Burgundy subdials" : "Black metal bracelet · Rotating rim dial · " + colors[i] + " accents"}. Images are illustrative. Ask us for exact dimensions and current stock.</p></details>
+  <details><summary>Delivery & payment</summary><p>We confirm delivery charges and dispatch timing on WhatsApp. Choose cash on delivery or request advance payment instructions at checkout.</p></details>
+  <details><summary>Watch care</summary><p>Wipe gently with a dry cloth. Avoid water, perfume and direct impact.</p></details></div></div>`;
+  page.querySelector(".portrait").onclick = () =>
+    openPanel(`<div class=zoom>${photo(i)}</div>`);
+  const info = page.querySelector(".info");
+  const [minus, plus, add, buy] = info.querySelectorAll("button");
   function update() {
     minus.disabled = q === 1;
     plus.disabled = q >= 99;
-    panel.querySelector("output").textContent = q;
+    info.querySelector("output").textContent = q;
     buy.textContent = "Buy Now · " + money(q * prices[i]);
     add.disabled = q + cart[i] > 99;
     add.textContent = add.disabled ? "Cart limit: 99" : "Add to Cart";
@@ -123,11 +137,12 @@ function detail(i, q = 1) {
     update();
   };
   update();
+  modal.onclose = update;
   add.onclick = () => change(i, q);
   buy.onclick = () =>
     checkout(
       products.map((_, j) => (i === j ? q : 0)),
-      () => detail(i, q),
+      () => modal.close(),
     );
 }
 bag.onclick = () => {
@@ -323,4 +338,11 @@ function receipt(d, items, lines) {
       files.append("PDF unavailable. Please use PNG.");
     }
   }, "image/png");
+}
+
+if (current >= 0) {
+  detail(current);
+  shop.querySelector("h2").textContent = "YOU MAY ALSO LIKE";
+  grid.children[current].remove();
+  grid.classList.add("related");
 }
