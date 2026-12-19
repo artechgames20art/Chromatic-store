@@ -194,7 +194,7 @@ function checkout(items, back) {
     receipt(data, items, lines);
   };
 }
-function receipt(d, items, lines) {
+async function receipt(d, items, lines) {
   const id = "CS-" + Date.now().toString(36).toUpperCase(),
     date = new Date().toLocaleDateString("en-GB"),
     total = money(subtotal(items));
@@ -205,26 +205,15 @@ function receipt(d, items, lines) {
     ["Address", d.address],
     ["Notes", d.notes],
   ].filter(([, value]) => value.trim());
-  const message = [
-    "*Chromatic Store | Order request*",
-    `Order ID: ${id} • Date: ${date}`,
-    ...lines,
-    "Subtotal: " + total,
-    "Delivery fee: to confirm",
-    "Payment: " + d.payment + " (unpaid)",
-    "\n*Delivery details*",
-    ...delivery.map(([label, value]) => `${label}: ${value.trim()}`),
-    d.payment === "Advance payment"
-      ? "Please confirm total and send payment details."
-      : "Please confirm my order and total.",
-  ].join("\n");
-  const url = wa + encodeURIComponent(message);
-  openPanel(
-    `<h2>Order receipt</h2><p>Tap Send in WhatsApp to submit your order. To attach a file, share it separately with 03139364149.</p><a class=cta target=_blank rel=noopener href="${url}">Open WhatsApp ↗</a><div class=paper></div><div class=files>Preparing files…</div>`,
-  );
+  openPanel(`<h2>Order receipt</h2>
+    <p role=status>Choose WhatsApp, select Chromatic Store (03139364149) and tap Send to submit your order.</p>
+    <button class=cta hidden>Share receipt image</button>
+    <div class=paper></div><div class=files></div>
+    <a class=continue target=_blank rel=noopener href="https://wa.me/923139364149">Open store chat ↗</a>`);
   const box = panel.querySelector(".paper"),
     files = panel.querySelector(".files");
-  window.open(url, "_blank", "noopener");
+  const shareImage = panel.querySelector(".cta");
+  const status = panel.querySelector("[role=status]");
   const canvas = document.createElement("canvas");
   canvas.width = 1000;
   canvas.height = 3200;
@@ -284,60 +273,80 @@ function receipt(d, items, lines) {
   page.height = y + 30;
   page.getContext("2d").drawImage(canvas, 0, 0);
   box.append(page);
-  page.toBlob(async (blob) => {
-    files.replaceChildren();
-    if (!blob) {
-      files.textContent = "Unable to create receipt file.";
-      return;
-    }
-    function offer(file, kind) {
-      const button = document.createElement("button");
-      button.className = "outline";
-      button.textContent = "Download " + kind;
-      button.onclick = () => {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(file);
-        a.download = file.name;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-      };
-      files.append(button);
-      if (navigator.canShare?.({ files: [file] })) {
-        const share = button.cloneNode();
-        share.textContent = "Share " + kind;
-        share.onclick = async () => {
-          try {
-            await navigator.share({ files: [file] });
-          } catch (err) {
-            if (err.name !== "AbortError")
-              alert("Download the file and attach it in WhatsApp.");
-          }
-        };
-        files.append(share);
+  // Keep the share call within the original Confirm Order user gesture.
+  const bytes = Uint8Array.from(
+    atob(page.toDataURL("image/png").split(",")[1]),
+    (c) => c.charCodeAt(0),
+  );
+  const image = new File([bytes], id + ".png", { type: "image/png" });
+  const fallback =
+    "Download the PNG, open the store chat and attach the image to submit your order.";
+  const payload = { files: [image] };
+  offer(image, "PNG");
+  if (navigator.share && navigator.canShare?.(payload)) {
+    shareImage.hidden = false;
+    shareImage.onclick = async () => {
+      shareImage.disabled = true;
+      try {
+        await navigator.share(payload);
+      } catch (error) {
+        status.textContent =
+          error.name === "AbortError"
+            ? "Sharing cancelled. Share again and choose WhatsApp → 03139364149."
+            : fallback;
+      } finally {
+        shareImage.disabled = false;
       }
+    };
+    shareImage.click();
+  } else status.textContent = fallback;
+  function offer(file, kind) {
+    const button = document.createElement("button");
+    button.className = "outline";
+    button.textContent = "Download " + kind;
+    button.onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(file);
+      a.download = file.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    };
+    files.append(button);
+    if (kind === "PDF" && navigator.canShare?.({ files: [file] })) {
+      const share = button.cloneNode();
+      share.textContent = "Share " + kind;
+      share.onclick = async () => {
+        try {
+          await navigator.share({ files: [file] });
+        } catch (err) {
+          if (err.name !== "AbortError")
+            alert("Download the file and attach it in WhatsApp.");
+        }
+      };
+      files.append(share);
     }
-    offer(new File([blob], id + ".png", { type: "image/png" }), "PNG");
-    try {
-      const { jsPDF } = await import("jspdf");
-      const pdf = new jsPDF({ unit: "pt", format: [500, page.height / 2] });
-      pdf.addImage(
-        page.toDataURL("image/jpeg", 0.96),
-        "JPEG",
-        0,
-        0,
-        500,
-        page.height / 2,
-      );
-      offer(
-        new File([pdf.output("blob")], id + ".pdf", {
-          type: "application/pdf",
-        }),
-        "PDF",
-      );
-    } catch {
-      files.append("PDF unavailable. Please use PNG.");
-    }
-  }, "image/png");
+  }
+
+  try {
+    const { jsPDF } = await import("jspdf");
+    const pdf = new jsPDF({ unit: "pt", format: [500, page.height / 2] });
+    pdf.addImage(
+      page.toDataURL("image/jpeg", 0.96),
+      "JPEG",
+      0,
+      0,
+      500,
+      page.height / 2,
+    );
+    offer(
+      new File([pdf.output("blob")], id + ".pdf", {
+        type: "application/pdf",
+      }),
+      "PDF",
+    );
+  } catch {
+    files.append("PDF unavailable. Please use PNG.");
+  }
 }
 
 if (current >= 0) {

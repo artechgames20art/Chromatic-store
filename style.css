@@ -713,3 +713,4 @@ dialog:has(.zoom) {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+dialog .cta[hidden] { display: none; }
