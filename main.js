@@ -51,6 +51,7 @@ show(0);
 prev.onclick = () => show(slide - 1);
 next.onclick = () => show(slide + 1);
 function tilt(x = 0) {
+  if (current >= 0) return;
   art.style.transform = `perspective(950px) rotateY(${x * 22}deg) rotate(${scrollY * 0.035}deg)`;
 }
 onpointermove = (e) => tilt(e.clientX / innerWidth - 0.5);
@@ -60,6 +61,10 @@ const observer = new IntersectionObserver((entries) =>
     if (e.isIntersecting) e.target.classList.remove("hide");
   }),
 );
+const paths = products.map(
+  (name) => "/products/" + name.toLowerCase().replaceAll(" ", "-"),
+);
+const current = paths.indexOf(location.pathname.replace(/\/$/, ""));
 function render() {
   grid.replaceChildren();
   products.forEach((name, i) => {
@@ -69,7 +74,7 @@ function render() {
     item.innerHTML = `<img src=/${i}.jpg alt="${name}">${name}<h3>${money(prices[i])}　＋</h3>`;
     grid.append(item);
     observer.observe(item);
-    item.onclick = () => detail(i);
+    item.onclick = () => location.assign(paths[i]);
   });
   if (!grid.children.length) grid.textContent = "No watches found.";
 }
@@ -102,14 +107,23 @@ const photo = (i) => `<img src="/${i}.jpg" alt="${products[i]}">`;
 const steps = (q) =>
   `<div class=steps><button aria-label="Decrease quantity">−</button><output>${q}</output><button aria-label="Increase quantity">+</button></div>`;
 function detail(i, q = 1) {
-  openPanel(
-    `<div class=product><div class=portrait>${photo(i)}</div><div class=info><small>${i === 3 ? "CLASSIC" : "PERFORMANCE"} SERIES</small><h2>${products[i]}</h2><h3>${money(prices[i])}</h3><p>${i === 3 ? "A silver-tone bracelet frames a cream dial with contrasting burgundy subdials." : "A rotating wheel-inspired dial with " + ["red", "yellow", "green"][i] + " brake accents and a black metal bracelet."}</p><div class=row>Quantity ${steps(q)}</div><div class=actions><button class=outline>Add to Cart</button><button class=cta>Buy Now</button></div><p>Delivery across Pakistan · COD or advance<br>Delivery fee confirmed before dispatch.</p><a href="${wa + encodeURIComponent("Please send actual photos and sizing for " + products[i])}">Ask for real photos & sizing ↗</a></div></div>`,
-  );
-  const [minus, plus, add, buy] = panel.querySelectorAll("button");
+  document.title = products[i] + " | Chromatic Store";
+  document.querySelector(".perks").hidden = true;
+  const page = document.querySelector("main");
+  page.className = "watchPage";
+  const colors = ["Racing Red", "Velocity Yellow", "Emerald Green", "Silver"];
+  page.innerHTML = `<div class=crumb><a href="/#shop">← All watches</a> &nbsp; / &nbsp; ${products[i]}</div><div class=product><button class=portrait aria-label="Zoom product photo">${photo(i)}<div>＋ &nbsp; Click to zoom</div></button><div class=info><small>${i === 3 ? "CLASSIC" : "PERFORMANCE"} SERIES</small><h1>${products[i]}</h1><h3>${money(prices[i])}</h3><p>${i === 3 ? "A silver-tone bracelet frames a cream dial with contrasting burgundy subdials." : "A rotating wheel-inspired dial with " + ["red", "yellow", "green"][i] + " brake accents and a black metal bracelet."}</p><div class=finish>Finish — ${colors[i]}<div>${colors.map((color, j) => (i === 3 || j === 3 ? "" : `<a href="${paths[j]}" aria-label="${color}" class="${i === j ? "chosen" : ""}">${photo(j)}</a>`)).join("")}</div></div><div class=row>Quantity ${steps(q)}</div><div class=actions><button class=outline>Add to Cart</button><button class=cta>Buy Now</button></div><p>Delivery across Pakistan · COD or advance<br>Delivery fee confirmed before dispatch.</p><a href="${wa + encodeURIComponent("Please send actual photos and sizing for " + products[i])}">Ask for real photos & sizing ↗</a>
+  <details><summary>Watch details</summary><p>${i === 3 ? "Silver-tone bracelet · Cream dial · Burgundy subdials" : "Black metal bracelet · Rotating rim dial · " + colors[i] + " accents"}. Images are illustrative. Ask us for exact dimensions and current stock.</p></details>
+  <details><summary>Delivery & payment</summary><p>We confirm delivery charges and dispatch timing on WhatsApp. Choose cash on delivery or request advance payment instructions at checkout.</p></details>
+  <details><summary>Watch care</summary><p>Wipe gently with a dry cloth. Avoid water, perfume and direct impact.</p></details></div></div>`;
+  page.querySelector(".portrait").onclick = () =>
+    openPanel(`<div class=zoom>${photo(i)}</div>`);
+  const info = page.querySelector(".info");
+  const [minus, plus, add, buy] = info.querySelectorAll("button");
   function update() {
     minus.disabled = q === 1;
     plus.disabled = q >= 99;
-    panel.querySelector("output").textContent = q;
+    info.querySelector("output").textContent = q;
     buy.textContent = "Buy Now · " + money(q * prices[i]);
     add.disabled = q + cart[i] > 99;
     add.textContent = add.disabled ? "Cart limit: 99" : "Add to Cart";
@@ -123,11 +137,12 @@ function detail(i, q = 1) {
     update();
   };
   update();
+  modal.onclose = update;
   add.onclick = () => change(i, q);
   buy.onclick = () =>
     checkout(
       products.map((_, j) => (i === j ? q : 0)),
-      () => detail(i, q),
+      () => modal.close(),
     );
 }
 bag.onclick = () => {
@@ -169,7 +184,7 @@ function checkout(items, back) {
       : [],
   );
   openPanel(
-    `<button class=back>← Back</button><h2>Checkout</h2>${lines.join("<br>")}<h3>Subtotal · ${money(subtotal(items))}</h3><form><label>Full name<input name=customer required maxlength=45 pattern=".*\\S.*" autocomplete=name></label><label>Mobile number<input type=tel name=phone required pattern="(0|\\+?92)3[0-9]{9}" placeholder="03XXXXXXXXX" autocomplete=tel></label><label>City<input name=city required maxlength=36 pattern=".*\\S.*"></label><label>Delivery address<textarea name=address required maxlength=160 placeholder="House, street, area and landmark"></textarea></label><label>Order notes (optional)<input name=notes maxlength=90></label><fieldset><legend>Payment method</legend><label><input type=radio name=payment value="Cash on delivery" checked>Cash on delivery</label><label><input type=radio name=payment value="Advance payment">Advance payment</label></fieldset><p>Delivery fee and final amount will be confirmed on WhatsApp. For advance payment, request account details before paying.</p><button class=cta>Generate receipt & open WhatsApp ↗</button></form>`,
+    `<button class=back>← Back</button><h2>Checkout</h2>${lines.join("<br>")}<h3>Subtotal · ${money(subtotal(items))}</h3><form><label>Full name<input name=customer required maxlength=45 pattern=".*\\S.*" autocomplete=name></label><label>Mobile number<input type=tel name=phone required pattern="(0|\\+?92)3[0-9]{9}" placeholder="03XXXXXXXXX" autocomplete=tel></label><label>City<input name=city required maxlength=36 pattern=".*\\S.*"></label><label>Delivery address<textarea name=address required maxlength=160 placeholder="House, street, area and landmark"></textarea></label><label>Order notes (optional)<input name=notes maxlength=90></label><fieldset><legend>Payment method</legend><label><input type=radio name=payment value="Cash on delivery" checked>Cash on delivery</label><label><input type=radio name=payment value="Advance payment">Advance payment</label></fieldset><p>Delivery fee and final amount will be confirmed on WhatsApp. For advance payment, request account details before paying.</p><button class=cta>Confirm Order</button></form>`,
   );
   panel.querySelector(".back").onclick = back;
   panel.querySelector("form").onsubmit = (e) => {
@@ -184,20 +199,21 @@ function receipt(d, items, lines) {
     date = new Date().toLocaleDateString("en-GB"),
     total = money(subtotal(items));
   const delivery = [
-    d.customer,
-    d.phone,
-    d.address,
-    d.city,
-    d.notes && "Notes: " + d.notes,
-  ].filter(Boolean);
+    ["Name", d.customer],
+    ["Phone", d.phone],
+    ["City", d.city],
+    ["Address", d.address],
+    ["Notes", d.notes],
+  ].filter(([, value]) => value.trim());
   const message = [
     "*Chromatic Store | Order request*",
-    id + " • " + date,
+    `Order ID: ${id} • Date: ${date}`,
     ...lines,
     "Subtotal: " + total,
     "Delivery fee: to confirm",
     "Payment: " + d.payment + " (unpaid)",
-    ...delivery,
+    "\n*Delivery details*",
+    ...delivery.map(([label, value]) => `${label}: ${value.trim()}`),
     d.payment === "Advance payment"
       ? "Please confirm total and send payment details."
       : "Please confirm my order and total.",
@@ -236,9 +252,9 @@ function receipt(d, items, lines) {
   const logo = document.querySelector(".brand img");
   if (logo.naturalWidth) ctx.drawImage(logo, 50, 32, 112, 116);
   text("CHROMATIC STORE", 46, "white", 190);
-  text("ORDER REQUEST   /   " + id, 26, "#ff7777", 190);
+  text("ORDER ID: " + id, 26, "#ff7777", 190);
   y = 251;
-  text(date + "     •     AWAITING CONFIRMATION", 26, "#ba2027");
+  text("Date: " + date + "     •     AWAITING CONFIRMATION", 26, "#ba2027");
   function heading(label) {
     y += 14;
     ctx.fillStyle = "#ddd";
@@ -247,12 +263,19 @@ function receipt(d, items, lines) {
     text(label, 25, "#b52129");
   }
   heading("DELIVER TO");
-  delivery.forEach((v) => text(v));
+  delivery.forEach(([label, value]) => {
+    ctx.font = "bold 28px Arial";
+    ctx.fillStyle = "#60606a";
+    ctx.fillText(`${label}:`, 58, y);
+    text(value.trim(), 30, "#202027", 230);
+    y += 8;
+  });
   heading("ORDER DETAILS");
   lines.forEach((v) => text(v));
   heading("PAYMENT");
   text("Subtotal     " + total, 40);
-  text(d.payment + "  •  Unpaid");
+  text("Method: " + d.payment);
+  text("Status: Unpaid");
   text("Delivery fee and final total to be confirmed.", 26);
   heading("CHROMATIC STORE   /   0313 9364149");
   text("Order request only. Not proof of payment.", 24);
@@ -315,4 +338,11 @@ function receipt(d, items, lines) {
       files.append("PDF unavailable. Please use PNG.");
     }
   }, "image/png");
+}
+
+if (current >= 0) {
+  detail(current);
+  shop.querySelector("h2").textContent = "YOU MAY ALSO LIKE";
+  grid.children[current].remove();
+  grid.classList.add("related");
 }
