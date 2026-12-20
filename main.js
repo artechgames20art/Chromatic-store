@@ -350,6 +350,64 @@ async function receipt(d, items, lines) {
   }
 }
 
+const campaignTrack = document.querySelector(".campaign-track");
+if (campaignTrack) {
+  const slides = [...campaignTrack.children];
+  const dots = document.querySelector(".campaign-dots");
+  let activeSlide = 0;
+  slides.forEach((_, i) => {
+    const dot = document.createElement("button");
+    dot.className = "campaign-dot";
+    dot.setAttribute("aria-label", `Show banner ${i + 1}`);
+    dot.onclick = () => showCampaign(i);
+    dots.append(dot);
+  });
+  function showCampaign(i) {
+    activeSlide = (i + slides.length) % slides.length;
+    campaignTrack.style.transform = `translateX(-${activeSlide * 100}%)`;
+    dots
+      .querySelectorAll("button")
+      .forEach((dot, n) =>
+        dot.setAttribute("aria-current", String(n === activeSlide)),
+      );
+  }
+  document.querySelector(".campaign-prev").onclick = () =>
+    showCampaign(activeSlide - 1);
+  document.querySelector(".campaign-next").onclick = () =>
+    showCampaign(activeSlide + 1);
+  showCampaign(0);
+  let timer = setInterval(() => showCampaign(activeSlide + 1), 5000);
+  campaignTrack.parentElement.addEventListener("mouseenter", () =>
+    clearInterval(timer),
+  );
+  campaignTrack.parentElement.addEventListener("mouseleave", () => {
+    clearInterval(timer);
+    timer = setInterval(() => showCampaign(activeSlide + 1), 5000);
+  });
+  campaignTrack.parentElement.addEventListener("focusin", () =>
+    clearInterval(timer),
+  );
+  campaignTrack.parentElement.addEventListener("focusout", () => {
+    clearInterval(timer);
+    timer = setInterval(() => showCampaign(activeSlide + 1), 5000);
+  });
+  campaignTrack.parentElement.addEventListener(
+    "touchstart",
+    () => clearInterval(timer),
+    { passive: true },
+  );
+  campaignTrack.parentElement.addEventListener(
+    "touchend",
+    () => {
+      clearInterval(timer);
+      timer = setInterval(() => showCampaign(activeSlide + 1), 5000);
+    },
+    { passive: true },
+  );
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+    clearInterval(timer);
+}
+
 if (current >= 0) {
   detail(current);
   shop.querySelector("h2").textContent = "YOU MAY ALSO LIKE";
