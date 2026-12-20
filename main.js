@@ -134,7 +134,7 @@ const steps = (q) =>
   `<div class=steps><button aria-label="Decrease quantity">−</button><output>${q}</output><button aria-label="Increase quantity">+</button></div>`;
 function detail(i, q = 1) {
   document.title = products[i] + " | Chromatic Store";
-  document.querySelector(".perks").hidden = true;
+  document.querySelector(".perks").hidden = false;
   document.querySelector(".campaign").hidden = true;
   const page = document.querySelector("main");
   page.className = "watchPage";

@@ -1217,3 +1217,32 @@ dialog .cta[hidden] {
     height: 60px;
   }
 }
+.ticker .sale-ticker {
+  position: static;
+  width: auto;
+  height: auto;
+  display: block;
+  flex: none;
+  white-space: nowrap;
+  padding: 12px 30px;
+  color: #fff;
+  font-size: clamp(13px, 1.35vw, 18px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: #bc2029;
+  border-radius: 3px;
+  box-shadow: 0 0 18px #c51d2c55;
+}
+.ticker .sale-ticker[aria-hidden="true"] {
+  visibility: visible;
+}
+.sale-prices small {
+  padding: 4px 8px;
+  background: #b71e28;
+  color: #fff;
+  border-radius: 3px;
+  font-weight: 900;
+}
+.campaign-copy p strong {
+  color: #ff3038;
+}
