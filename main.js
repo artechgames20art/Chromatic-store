@@ -27,56 +27,56 @@ createIcons({
   },
 });
 const products = [
-    "Yellow Alloy Rim",
-    "Emerald Alloy Rim",
-    "Blue Racing Rim",
-    "Orange Caliper Rim",
-    "Emerald Split-Spoke Rim",
-    "Crimson Five-Spoke",
-    "Nissan GT-R White Caliper",
-    "Nissan GT-R Red Caliper",
     "Tissot PRX Blue Dial",
+    "Yellow Alloy Rim",
+    "Nissan GT-R White Caliper",
+    "Emerald Alloy Rim",
     "Hublot Silver Chronograph",
+    "Blue Racing Rim",
+    "Nissan GT-R Red Caliper",
+    "Orange Caliper Rim",
+    "Crimson Five-Spoke",
+    "Emerald Split-Spoke Rim",
   ],
   productImages = [
-    [1, 2],
-    [3, 4],
-    [5],
-    [6, 7],
-    [8],
-    [9],
-    [10, 11, 12],
-    [13, 14, 15],
     [16, 17, 18],
+    [1, 2],
+    [10, 11, 12],
+    [3, 4],
     [20, 19, 21],
+    [5],
+    [13, 14, 15],
+    [6, 7],
+    [9],
+    [8],
   ],
-  prices = [2550, 2550, 2550, 2550, 2550, 2550, 2550, 2550, 3250, 2550],
-  originalPrices = [3300, 3300, 3300, 3300, 3300, 3300, 3300, 3300, 4500, 3550],
+  prices = [3250, 2550, 2550, 2550, 2550, 2550, 2550, 2550, 2550, 2550],
+  originalPrices = [4500, 3300, 3300, 3300, 3550, 3300, 3300, 3300, 3300, 3300],
   finishes = [
-    "Yellow multi-spoke",
-    "Emerald multi-spoke",
-    "Blue multi-spoke",
-    "Orange caliper",
-    "Emerald split-spoke",
-    "Red five-spoke",
-    "Black five-spoke · white caliper",
-    "Black five-spoke · red caliper",
     "Blue sunburst integrated bracelet",
+    "Yellow multi-spoke",
+    "Black five-spoke · white caliper",
+    "Emerald multi-spoke",
     "Silver chronograph · burgundy subdials",
+    "Blue multi-spoke",
+    "Black five-spoke · red caliper",
+    "Orange caliper",
+    "Red five-spoke",
+    "Emerald split-spoke",
   ],
   money = (n) => "Rs. " + n.toLocaleString("en-US");
 let cart;
 try {
   const saved = JSON.parse(localStorage.cart || "[]");
   cart =
-    localStorage.getItem("catalog-version") === "chromatic-groups-v4" &&
+    localStorage.getItem("catalog-version") === "chromatic-groups-v5" &&
     saved.length === products.length
       ? saved.map((q) => (Number.isInteger(q) && q > 0 ? Math.min(q, 99) : 0))
       : products.map(() => 0);
 } catch {
   cart = products.map(() => 0);
 }
-localStorage.setItem("catalog-version", "chromatic-groups-v4");
+localStorage.setItem("catalog-version", "chromatic-groups-v5");
 const modal = document.querySelector("dialog");
 let slide = 0;
 function show(n) {
