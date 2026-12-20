@@ -1371,3 +1371,39 @@ dialog .cta[hidden] {
     font-size: 8px;
   }
 }
+.reviews {
+  border-top: 1px solid #252529;
+  background: linear-gradient(180deg, #08090b, #101012);
+}
+.review-empty {
+  max-width: 720px;
+  margin: 20px auto 0;
+  padding: clamp(22px, 5vw, 48px);
+  text-align: center;
+  background: #111114;
+  border: 1px solid #333;
+  border-top: 2px solid var(--r);
+  border-radius: 10px;
+}
+.review-empty h3 {
+  font-size: clamp(20px, 3vw, 30px);
+  margin: 10px;
+}
+.review-empty p {
+  color: #bbb;
+  line-height: 1.8;
+}
+.review-empty .cta {
+  display: inline-flex;
+  margin: 16px auto 0;
+  padding: 13px 20px;
+}
+.product-reviews a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #ff6870;
+}
+.product-reviews p {
+  color: #bbb;
+  line-height: 1.7;
+}
