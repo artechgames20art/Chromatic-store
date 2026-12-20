@@ -184,7 +184,7 @@ function checkout(items, back) {
       : [],
   );
   openPanel(
-    `<button class=back>← Back</button><h2>Checkout</h2>${lines.join("<br>")}<h3>Subtotal · ${money(subtotal(items))}</h3><form><label>Full name<input name=customer required maxlength=45 pattern=".*\\S.*" autocomplete=name></label><label>Mobile number<input type=tel name=phone required pattern="(0|\\+?92)3[0-9]{9}" placeholder="03XXXXXXXXX" autocomplete=tel></label><label>City<input name=city required maxlength=36 pattern=".*\\S.*"></label><label>Delivery address<textarea name=address required maxlength=160 placeholder="House, street, area and landmark"></textarea></label><label>Order notes (optional)<input name=notes maxlength=90></label><fieldset><legend>Payment method</legend><label><input type=radio name=payment value="Cash on delivery" checked>Cash on delivery</label><label><input type=radio name=payment value="Advance payment">Advance payment</label></fieldset><p>Delivery fee and final amount will be confirmed on WhatsApp. For advance payment, request account details before paying.</p><button class=cta>Confirm Order</button></form>`,
+    `<button class=back>← Back</button><h2>Checkout</h2>${lines.join("<br>")}<h3>Subtotal · ${money(subtotal(items))}</h3><form><label>Full name<input name=customer required maxlength=45 pattern=".*\\S.*" autocomplete=name></label><label>Mobile number<input type=tel name=phone required pattern="(0|\\+?92)3[0-9]{9}" placeholder="03XXXXXXXXX" autocomplete=tel></label><label>City<input name=city required maxlength=36 pattern=".*\\S.*"></label><label>Delivery address<textarea name=address required maxlength=160 placeholder="House, street, area and landmark"></textarea></label><label>Order notes (optional)<input name=notes maxlength=90></label><fieldset><legend>Payment method</legend><label><input type=radio name=payment value="Cash on delivery" checked>Cash on delivery · Rs. 500 advance required</label><label><input type=radio name=payment value="Advance payment">Pay in full in advance</label></fieldset><p>Rs. 500 advance is required for every order, including COD. COD balance is due on delivery. For advance payment, request account details in WhatsApp. Delivery fee confirmed before dispatch.</p><button class=cta>Confirm Order</button></form>`,
   );
   panel.querySelector(".back").onclick = back;
   panel.querySelector("form").onsubmit = (e) => {
@@ -220,8 +220,8 @@ async function receipt(d, items, lines) {
     ...delivery.map(([label, value]) => `${label}: ${value.trim()}`),
     "",
     d.payment === "Advance payment"
-      ? "Please confirm the total and send payment details."
-      : "Please confirm my order and total.",
+      ? "Order request: Rs. 500 advance payment required to confirm, with remaining balance due on delivery. Please send advance payment instructions."
+      : "Order request: Rs. 500 advance payment required to confirm. Remaining balance due on delivery. Please confirm total and share advance payment details.",
   ].join("\n");
   const url = wa + encodeURIComponent(message);
   openPanel(`<h2>Order receipt</h2>
@@ -284,7 +284,14 @@ async function receipt(d, items, lines) {
   text("Status: Unpaid");
   text("Delivery fee and final total to be confirmed.", 26);
   heading("CHROMATIC STORE   /   0313 9364149");
-  text("Order request only. Not proof of payment.", 24);
+  text("Advance due to confirm: Rs. 500", 28);
+  text(
+    d.payment === "Cash on delivery"
+      ? "Remaining balance: Cash on delivery"
+      : "Payment: full advance requested",
+    25,
+  );
+  text("Final total and delivery charge to be confirmed.", 24);
   const page = document.createElement("canvas");
   page.width = 1000;
   page.height = y + 30;
