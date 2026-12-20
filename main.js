@@ -27,15 +27,40 @@ createIcons({
   },
 });
 const products = [
-    "GT Rim Red",
-    "GT Rim Yellow",
-    "GT Rim Green",
-    "Silver Chronograph",
+    "Apex Yellow Rim",
+    "Goldline Wheel Edition",
+    "Emerald Motion Rim",
+    "Greenline Alloy Edition",
+    "Blue Shift Rim",
+    "Ember Brake Edition",
+    "Orange Circuit Rim",
+    "Emerald Alloy Motion",
+    "Crimson Five-Spoke",
   ],
-  prices = [3499, 3499, 3499, 4499],
+  prices = products.map(() => 2550),
+  originalPrices = products.map(() => 3300),
+  finishes = [
+    "Yellow multi-spoke",
+    "Yellow split-spoke",
+    "Emerald multi-spoke",
+    "Green multi-spoke",
+    "Blue multi-spoke",
+    "Orange caliper",
+    "Orange caliper",
+    "Emerald five-spoke",
+    "Red five-spoke",
+  ],
   money = (n) => "Rs. " + n.toLocaleString("en-US");
-const cart = JSON.parse(localStorage.cart || "[0,0,0,0]"),
-  modal = document.querySelector("dialog");
+let cart;
+try {
+  const saved = JSON.parse(localStorage.cart || "[]");
+  cart = Array.from({ length: products.length }, (_, i) =>
+    Number.isInteger(saved[i]) && saved[i] > 0 ? Math.min(saved[i], 99) : 0,
+  );
+} catch {
+  cart = products.map(() => 0);
+}
+const modal = document.querySelector("dialog");
 let slide = 0;
 function show(n) {
   slide = (n + 3) % 3;
@@ -71,7 +96,7 @@ function render() {
     if (!name.toLowerCase().includes(query.value.toLowerCase().trim())) return;
     const item = document.createElement("button");
     item.className = "hide";
-    item.innerHTML = `<img src=/${i}.jpg alt="${name}">${name}<h3>${money(prices[i])}　＋</h3>`;
+    item.innerHTML = `${photo(i)}<span class="stock-badge">REAL STOCK</span><h3>${name}</h3><p class="sale-prices"><del>${money(originalPrices[i])}</del><strong>${money(prices[i])}</strong><small>12.12 SALE</small></p>`;
     grid.append(item);
     observer.observe(item);
     item.onclick = () => location.assign(paths[i]);
@@ -103,7 +128,9 @@ function change(i, d) {
 }
 const wa = "https://wa.me/923139364149?text=";
 const subtotal = (items) => items.reduce((sum, q, i) => sum + q * prices[i], 0);
-const photo = (i) => `<img src="/${i}.jpg" alt="${products[i]}">`;
+function photo(i) {
+  return `<img src="/products/watch-${String(i + 1).padStart(2, "0")}.jpg" alt="${products[i]} — actual stock photo">`;
+}
 const steps = (q) =>
   `<div class=steps><button aria-label="Decrease quantity">−</button><output>${q}</output><button aria-label="Increase quantity">+</button></div>`;
 function detail(i, q = 1) {
@@ -111,9 +138,9 @@ function detail(i, q = 1) {
   document.querySelector(".perks").hidden = true;
   const page = document.querySelector("main");
   page.className = "watchPage";
-  const colors = ["Racing Red", "Velocity Yellow", "Emerald Green", "Silver"];
-  page.innerHTML = `<div class=crumb><a href="/#shop">← All watches</a> &nbsp; / &nbsp; ${products[i]}</div><div class=product><button class=portrait aria-label="Zoom product photo">${photo(i)}<div>＋ &nbsp; Click to zoom</div></button><div class=info><small>${i === 3 ? "CLASSIC" : "PERFORMANCE"} SERIES</small><h1>${products[i]}</h1><h3>${money(prices[i])}</h3><p>${i === 3 ? "A silver-tone bracelet frames a cream dial with contrasting burgundy subdials." : "A rotating wheel-inspired dial with " + ["red", "yellow", "green"][i] + " brake accents and a black metal bracelet."}</p><div class=finish>Finish — ${colors[i]}<div>${colors.map((color, j) => (i === 3 || j === 3 ? "" : `<a href="${paths[j]}" aria-label="${color}" class="${i === j ? "chosen" : ""}">${photo(j)}</a>`)).join("")}</div></div><div class=row>Quantity ${steps(q)}</div><div class=actions><button class=outline>Add to Cart</button><button class=cta>Buy Now</button></div><p>Delivery across Pakistan · COD or advance<br>Delivery charges: Rs. 350 nationwide.</p><a href="${wa + encodeURIComponent("Please send actual photos and sizing for " + products[i])}">Ask for real photos & sizing ↗</a>
-  <details><summary>Watch details</summary><p>${i === 3 ? "Silver-tone bracelet · Cream dial · Burgundy subdials" : "Black metal bracelet · Rotating rim dial · " + colors[i] + " accents"}. Images are illustrative. Ask us for exact dimensions and current stock.</p></details>
+  const colors = finishes;
+  page.innerHTML = `<div class=crumb><a href="/#shop">← All watches</a> &nbsp; / &nbsp; ${products[i]}</div><div class=product><button class=portrait aria-label="Zoom product photo">${photo(i)}<div>＋ &nbsp; Click to zoom</div></button><div class=info><small>REAL STOCK · RIM WATCH COLLECTION</small><h1>${products[i]}</h1><h3 class="sale-prices"><del>${money(originalPrices[i])}</del><strong>${money(prices[i])}</strong><small>12.12 SALE</small></h3><p>${finishes[i]} wheel-dial watch with a black metal bracelet. Actual product photography from Chromatic Store stock.</p><div class=finish>Dial — ${colors[i]}<div>${products.map((_, j) => `<a href="${paths[j]}" aria-label="${products[j]}" class="${i === j ? "chosen" : ""}">${photo(j)}</a>`).join("")}</div></div><div class=row>Quantity ${steps(q)}</div><div class=actions><button class=outline>Add to Cart</button><button class=cta>Buy Now</button></div><p>Delivery across Pakistan · COD or advance<br>Delivery charges: Rs. 350 nationwide.</p><a href="${wa + encodeURIComponent("Please send actual photos and sizing for " + products[i])}">Ask for real photos & sizing ↗</a>
+  <details><summary>Watch details</summary><p>${"Black metal bracelet · " + colors[i] + " · Real stock image"}. Authentic Chromatic Store stock photography. Contact us to confirm availability.</p></details>
   <details><summary>Delivery & payment</summary><p>Delivery charges are Rs. 350 nationwide. Dispatch timing is confirmed on WhatsApp. Choose cash on delivery or request advance payment instructions at checkout.</p></details>
   <details><summary>Watch care</summary><p>Wipe gently with a dry cloth. Avoid water, perfume and direct impact.</p></details></div></div>`;
   page.querySelector(".portrait").onclick = () =>
