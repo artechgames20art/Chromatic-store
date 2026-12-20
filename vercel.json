@@ -1,11 +1,3 @@
 {
-  "redirects": [
-    {
-      "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.chromatic.pk" }],
-      "destination": "https://chromatic.pk/$1",
-      "permanent": true
-    }
-  ],
   "rewrites": [{ "source": "/products/:slug", "destination": "/index.html" }]
 }

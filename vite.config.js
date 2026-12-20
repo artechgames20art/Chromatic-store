@@ -1,5 +1,5 @@
 // Social crawlers read the built HTML without running JavaScript.
-const PRODUCTION_URL = 'https://chromatic.pk';
+const PRODUCTION_URL = 'https://chromatic-pk.vercel.app';
 const site = process.env.SITE_URL
   || (process.env.VERCEL_ENV === 'production' ? PRODUCTION_URL
     : process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`);
