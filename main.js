@@ -35,6 +35,8 @@ const products = [
     "Crimson Five-Spoke",
     "Nissan GT-R White Caliper",
     "Nissan GT-R Red Caliper",
+    "Tissot PRX Blue Dial",
+    "Hublot Silver Chronograph",
   ],
   productImages = [
     [1, 2],
@@ -45,9 +47,11 @@ const products = [
     [9],
     [10, 11, 12],
     [13, 14, 15],
+    [16, 17, 18],
+    [19, 20, 21],
   ],
-  prices = products.map(() => 2550),
-  originalPrices = products.map(() => 3300),
+  prices = [2550, 2550, 2550, 2550, 2550, 2550, 2550, 2550, 3250, 2550],
+  originalPrices = [3300, 3300, 3300, 3300, 3300, 3300, 3300, 3300, 4500, 3550],
   finishes = [
     "Yellow multi-spoke",
     "Emerald multi-spoke",
@@ -57,20 +61,22 @@ const products = [
     "Red five-spoke",
     "Black five-spoke · white caliper",
     "Black five-spoke · red caliper",
+    "Blue sunburst integrated bracelet",
+    "Silver chronograph · burgundy subdials",
   ],
   money = (n) => "Rs. " + n.toLocaleString("en-US");
 let cart;
 try {
   const saved = JSON.parse(localStorage.cart || "[]");
   cart =
-    localStorage.getItem("catalog-version") === "chromatic-groups-v3" &&
+    localStorage.getItem("catalog-version") === "chromatic-groups-v4" &&
     saved.length === products.length
       ? saved.map((q) => (Number.isInteger(q) && q > 0 ? Math.min(q, 99) : 0))
       : products.map(() => 0);
 } catch {
   cart = products.map(() => 0);
 }
-localStorage.setItem("catalog-version", "chromatic-groups-v3");
+localStorage.setItem("catalog-version", "chromatic-groups-v4");
 const modal = document.querySelector("dialog");
 let slide = 0;
 function show(n) {
