@@ -734,22 +734,30 @@ dialog .cta[hidden] {
 }
 .ticker span,
 .ticker b {
+  position: static;
   width: auto;
+  height: auto;
   border: 0;
+  border-radius: 0;
+  background: none;
   flex: none;
   display: block;
   padding: 17px 44px;
   font-size: clamp(13px, 1.2vw, 17px);
+  line-height: 1.4;
   letter-spacing: 0.105em;
   font-weight: 800;
+  white-space: nowrap;
 }
 .ticker b {
-  color: white;
+  color: #fff1c5;
   text-shadow: 0 0 12px #d5a648;
 }
-.perks:hover .ticker {
-  animation-play-state: paused;
+.ticker span[aria-hidden="true"],
+.ticker b[aria-hidden="true"] {
+  visibility: visible;
 }
+
 @keyframes offer-marquee {
   to {
     transform: translateX(-50%);
@@ -819,4 +827,20 @@ dialog .cta[hidden] {
 .campaign-dot[aria-current="true"] {
   background: #f4d18b;
   box-shadow: 0 0 10px #d6ae62;
+}
+.sale-hero {
+  display: flex;
+  justify-content: center;
+}
+.sale-hero a {
+  width: min(100%, 620px);
+}
+.sale-hero img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 5px;
 }

@@ -381,36 +381,8 @@ if (campaignTrack) {
   document.querySelector(".campaign-next").onclick = () =>
     showCampaign(activeSlide + 1);
   showCampaign(0);
-  let timer = setInterval(() => showCampaign(activeSlide + 1), 5000);
-  campaignTrack.parentElement.addEventListener("mouseenter", () =>
-    clearInterval(timer),
-  );
-  campaignTrack.parentElement.addEventListener("mouseleave", () => {
-    clearInterval(timer);
-    timer = setInterval(() => showCampaign(activeSlide + 1), 5000);
-  });
-  campaignTrack.parentElement.addEventListener("focusin", () =>
-    clearInterval(timer),
-  );
-  campaignTrack.parentElement.addEventListener("focusout", () => {
-    clearInterval(timer);
-    timer = setInterval(() => showCampaign(activeSlide + 1), 5000);
-  });
-  campaignTrack.parentElement.addEventListener(
-    "touchstart",
-    () => clearInterval(timer),
-    { passive: true },
-  );
-  campaignTrack.parentElement.addEventListener(
-    "touchend",
-    () => {
-      clearInterval(timer);
-      timer = setInterval(() => showCampaign(activeSlide + 1), 5000);
-    },
-    { passive: true },
-  );
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches)
-    clearInterval(timer);
+  // The campaign carousel keeps rotating continuously, including while hovered or focused.
+  setInterval(() => showCampaign(activeSlide + 1), 5000);
 }
 
 if (current >= 0) {
