@@ -133,6 +133,7 @@ const steps = (q) =>
 function detail(i, q = 1) {
   document.title = products[i] + " | Chromatic Store";
   document.querySelector(".perks").hidden = true;
+  document.querySelector(".campaign").hidden = true;
   const page = document.querySelector("main");
   page.className = "watchPage";
   const colors = finishes;
