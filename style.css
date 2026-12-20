@@ -1093,3 +1093,127 @@ dialog .cta[hidden] {
   border-radius: 0;
   box-shadow: none;
 }
+/* Product detail: grouped color photo angles with non-sticky purchase controls. */
+.watchPage .gallery {
+  min-width: 0;
+}
+.watchPage .portrait {
+  position: relative;
+  top: auto;
+  aspect-ratio: 1;
+  align-self: auto;
+  display: block;
+  padding: 0;
+  width: 100%;
+  background: #101012;
+  border: 1px solid #252529;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.gallery-image {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+.gallery-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.gallery-image span {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  color: #fff;
+  background: #08090bd9;
+  border: 1px solid #444;
+  border-radius: 30px;
+  padding: 9px 14px;
+  font-size: 12px;
+}
+.gallery-arrow {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #111c;
+  border: 1px solid #777;
+  font-size: 28px;
+  line-height: 1;
+  color: white;
+}
+.gallery-prev {
+  left: 12px;
+}
+.gallery-next {
+  right: 12px;
+}
+.gallery-count {
+  position: absolute;
+  z-index: 2;
+  right: 14px;
+  bottom: 15px;
+  background: #111c;
+  padding: 7px 10px;
+  border-radius: 18px;
+  font-size: 12px;
+}
+.gallery-thumbs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 12px 2px 6px;
+}
+.gallery-thumb {
+  padding: 2px;
+  border: 1px solid #45454a;
+  border-radius: 9px;
+  flex: 0 0 74px;
+  overflow: hidden;
+}
+.gallery-thumb.selected {
+  border: 2px solid var(--r);
+}
+.gallery-thumb img {
+  display: block;
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.watchPage .actions {
+  position: static;
+  bottom: auto;
+  z-index: auto;
+  background: transparent;
+  padding: 12px 0;
+  margin: 12px 0;
+}
+.watchPage .info .actions > * {
+  font-size: 15px;
+  padding: 16px 8px;
+}
+@media (max-width: 760px) {
+  .watchPage .actions {
+    position: static;
+    bottom: auto;
+    background: transparent;
+    padding: 8px 0;
+  }
+  .gallery-thumb {
+    flex-basis: 66px;
+  }
+  .gallery-thumb img {
+    width: 60px;
+    height: 60px;
+  }
+}
