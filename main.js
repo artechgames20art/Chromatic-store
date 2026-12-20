@@ -112,9 +112,9 @@ function detail(i, q = 1) {
   const page = document.querySelector("main");
   page.className = "watchPage";
   const colors = ["Racing Red", "Velocity Yellow", "Emerald Green", "Silver"];
-  page.innerHTML = `<div class=crumb><a href="/#shop">← All watches</a> &nbsp; / &nbsp; ${products[i]}</div><div class=product><button class=portrait aria-label="Zoom product photo">${photo(i)}<div>＋ &nbsp; Click to zoom</div></button><div class=info><small>${i === 3 ? "CLASSIC" : "PERFORMANCE"} SERIES</small><h1>${products[i]}</h1><h3>${money(prices[i])}</h3><p>${i === 3 ? "A silver-tone bracelet frames a cream dial with contrasting burgundy subdials." : "A rotating wheel-inspired dial with " + ["red", "yellow", "green"][i] + " brake accents and a black metal bracelet."}</p><div class=finish>Finish — ${colors[i]}<div>${colors.map((color, j) => (i === 3 || j === 3 ? "" : `<a href="${paths[j]}" aria-label="${color}" class="${i === j ? "chosen" : ""}">${photo(j)}</a>`)).join("")}</div></div><div class=row>Quantity ${steps(q)}</div><div class=actions><button class=outline>Add to Cart</button><button class=cta>Buy Now</button></div><p>Delivery across Pakistan · COD or advance<br>Delivery fee confirmed before dispatch.</p><a href="${wa + encodeURIComponent("Please send actual photos and sizing for " + products[i])}">Ask for real photos & sizing ↗</a>
+  page.innerHTML = `<div class=crumb><a href="/#shop">← All watches</a> &nbsp; / &nbsp; ${products[i]}</div><div class=product><button class=portrait aria-label="Zoom product photo">${photo(i)}<div>＋ &nbsp; Click to zoom</div></button><div class=info><small>${i === 3 ? "CLASSIC" : "PERFORMANCE"} SERIES</small><h1>${products[i]}</h1><h3>${money(prices[i])}</h3><p>${i === 3 ? "A silver-tone bracelet frames a cream dial with contrasting burgundy subdials." : "A rotating wheel-inspired dial with " + ["red", "yellow", "green"][i] + " brake accents and a black metal bracelet."}</p><div class=finish>Finish — ${colors[i]}<div>${colors.map((color, j) => (i === 3 || j === 3 ? "" : `<a href="${paths[j]}" aria-label="${color}" class="${i === j ? "chosen" : ""}">${photo(j)}</a>`)).join("")}</div></div><div class=row>Quantity ${steps(q)}</div><div class=actions><button class=outline>Add to Cart</button><button class=cta>Buy Now</button></div><p>Delivery across Pakistan · COD or advance<br>Delivery charges: Rs. 350 nationwide.</p><a href="${wa + encodeURIComponent("Please send actual photos and sizing for " + products[i])}">Ask for real photos & sizing ↗</a>
   <details><summary>Watch details</summary><p>${i === 3 ? "Silver-tone bracelet · Cream dial · Burgundy subdials" : "Black metal bracelet · Rotating rim dial · " + colors[i] + " accents"}. Images are illustrative. Ask us for exact dimensions and current stock.</p></details>
-  <details><summary>Delivery & payment</summary><p>We confirm delivery charges and dispatch timing on WhatsApp. Choose cash on delivery or request advance payment instructions at checkout.</p></details>
+  <details><summary>Delivery & payment</summary><p>Delivery charges are Rs. 350 nationwide. Dispatch timing is confirmed on WhatsApp. Choose cash on delivery or request advance payment instructions at checkout.</p></details>
   <details><summary>Watch care</summary><p>Wipe gently with a dry cloth. Avoid water, perfume and direct impact.</p></details></div></div>`;
   page.querySelector(".portrait").onclick = () =>
     openPanel(`<div class=zoom>${photo(i)}</div>`);
@@ -184,7 +184,7 @@ function checkout(items, back) {
       : [],
   );
   openPanel(
-    `<button class=back>← Back</button><h2>Checkout</h2>${lines.join("<br>")}<h3>Subtotal · ${money(subtotal(items))}</h3><form><label>Full name<input name=customer required maxlength=45 pattern=".*\\S.*" autocomplete=name></label><label>Mobile number<input type=tel name=phone required pattern="(0|\\+?92)3[0-9]{9}" placeholder="03XXXXXXXXX" autocomplete=tel></label><label>City<input name=city required maxlength=36 pattern=".*\\S.*"></label><label>Delivery address<textarea name=address required maxlength=160 placeholder="House, street, area and landmark"></textarea></label><label>Order notes (optional)<input name=notes maxlength=90></label><fieldset><legend>Payment method</legend><label><input type=radio name=payment value="Cash on delivery" checked>Cash on delivery · Rs. 500 advance required</label><label><input type=radio name=payment value="Advance payment">Pay in full in advance</label></fieldset><p>Rs. 500 advance is required for every order, including COD. COD balance is due on delivery. For advance payment, request account details in WhatsApp. Delivery fee confirmed before dispatch.</p><button class=cta>Confirm Order</button></form>`,
+    `<button class=back>← Back</button><h2>Checkout</h2>${lines.join("<br>")}<h3>Subtotal · ${money(subtotal(items))}</h3><form><label>Full name<input name=customer required maxlength=45 pattern=".*\\S.*" autocomplete=name></label><label>Mobile number<input type=tel name=phone required pattern="(0|\\+?92)3[0-9]{9}" placeholder="03XXXXXXXXX" autocomplete=tel></label><label>City<input name=city required maxlength=36 pattern=".*\\S.*"></label><label>Delivery address<textarea name=address required maxlength=160 placeholder="House, street, area and landmark"></textarea></label><label>Order notes (optional)<input name=notes maxlength=90></label><fieldset><legend>Payment method</legend><label><input type=radio name=payment value="Cash on delivery" checked>Cash on delivery · Rs. 500 advance required</label><label><input type=radio name=payment value="Advance payment">Pay in full in advance</label></fieldset><p>Rs. 500 advance is required for every order, including COD. COD balance is due on delivery. For advance payment, request account details in WhatsApp. Delivery charges: Rs. 350 nationwide.</p><button class=cta>Confirm Order</button></form>`,
   );
   panel.querySelector(".back").onclick = back;
   panel.querySelector("form").onsubmit = (e) => {
@@ -197,7 +197,7 @@ function checkout(items, back) {
 async function receipt(d, items, lines) {
   const id = "CS-" + Date.now().toString(36).toUpperCase(),
     date = new Date().toLocaleDateString("en-GB"),
-    total = money(subtotal(items));
+    total = money(subtotal(items) + 350);
   const delivery = [
     ["Name", d.customer],
     ["Phone", d.phone],
@@ -212,8 +212,9 @@ async function receipt(d, items, lines) {
     "",
     "*Order details*",
     ...lines,
-    `Subtotal: ${total}`,
-    "Delivery fee: To be confirmed",
+    `Subtotal: ${money(subtotal(items))}`,
+    `Delivery charges: Rs. 350`,
+    `Total: ${total}`,
     `Payment: ${d.payment} (unpaid)`,
     "",
     "*Delivery details*",
@@ -279,10 +280,11 @@ async function receipt(d, items, lines) {
   heading("ORDER DETAILS");
   lines.forEach((v) => text(v));
   heading("PAYMENT");
-  text("Subtotal     " + total, 40);
+  text("Subtotal     " + money(subtotal(items)), 35);
+  text("Delivery charges     Rs. 350", 32);
+  text("Total     " + total, 42);
   text("Method: " + d.payment);
   text("Status: Unpaid");
-  text("Delivery fee and final total to be confirmed.", 26);
   heading("CHROMATIC STORE   /   0313 9364149");
   text("Advance due to confirm: Rs. 500", 28);
   text(
@@ -291,7 +293,10 @@ async function receipt(d, items, lines) {
       : "Payment: full advance requested",
     25,
   );
-  text("Final total and delivery charge to be confirmed.", 24);
+  text(
+    "Total including Rs. 350 delivery: " + money(subtotal(items) + 350) + "",
+    24,
+  );
   const page = document.createElement("canvas");
   page.width = 1000;
   page.height = y + 30;
