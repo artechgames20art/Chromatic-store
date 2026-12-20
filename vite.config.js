@@ -1,8 +1,8 @@
 // Social crawlers read the built HTML without running JavaScript.
-const host = process.env.VERCEL_ENV === 'production'
-  ? process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
-  : process.env.VERCEL_URL;
-const site = process.env.SITE_URL || (host && `https://${host}`);
+const PRODUCTION_URL = 'https://chromatic.pk';
+const site = process.env.SITE_URL
+  || (process.env.VERCEL_ENV === 'production' ? PRODUCTION_URL
+    : process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`);
 
 export default {
   server: { allowedHosts: true },
