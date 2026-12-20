@@ -31,9 +31,10 @@ const products = [
     "Emerald Alloy Rim",
     "Blue Racing Rim",
     "Orange Caliper Rim",
+    "Emerald Split-Spoke Rim",
     "Crimson Five-Spoke",
   ],
-  productImages = [[1, 2], [3, 4, 8], [5], [6, 7], [9]],
+  productImages = [[1, 2], [3, 4], [5], [6, 7], [8], [9]],
   prices = products.map(() => 2550),
   originalPrices = products.map(() => 3300),
   finishes = [
@@ -41,6 +42,7 @@ const products = [
     "Emerald multi-spoke",
     "Blue multi-spoke",
     "Orange caliper",
+    "Emerald split-spoke",
     "Red five-spoke",
   ],
   money = (n) => "Rs. " + n.toLocaleString("en-US");
@@ -48,14 +50,14 @@ let cart;
 try {
   const saved = JSON.parse(localStorage.cart || "[]");
   cart =
-    localStorage.getItem("catalog-version") === "chromatic-groups-v1" &&
+    localStorage.getItem("catalog-version") === "chromatic-groups-v2" &&
     saved.length === products.length
       ? saved.map((q) => (Number.isInteger(q) && q > 0 ? Math.min(q, 99) : 0))
       : products.map(() => 0);
 } catch {
   cart = products.map(() => 0);
 }
-localStorage.setItem("catalog-version", "chromatic-groups-v1");
+localStorage.setItem("catalog-version", "chromatic-groups-v2");
 const modal = document.querySelector("dialog");
 let slide = 0;
 function show(n) {
@@ -133,6 +135,7 @@ const steps = (q) =>
 function detail(i, q = 1) {
   document.title = products[i] + " | Chromatic Store";
   document.querySelector(".perks").hidden = true;
+  document.querySelector(".campaign").hidden = true;
   const page = document.querySelector("main");
   page.className = "watchPage";
   const colors = finishes;
