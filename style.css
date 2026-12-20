@@ -1246,3 +1246,128 @@ dialog .cta[hidden] {
 .campaign-copy p strong {
   color: #ff3038;
 }
+.sale-feature {
+  display: flex;
+  justify-content: center;
+}
+.feature-banner {
+  position: relative;
+  width: min(100%, 620px);
+  margin: auto;
+  overflow: hidden;
+  line-height: 1;
+}
+.feature-banner > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border: 1px solid #a9262d;
+  border-radius: 8px;
+}
+.feature-heading {
+  position: absolute;
+  top: 2.5%;
+  left: 5%;
+  right: 5%;
+  text-align: center;
+  text-shadow: 0 2px 10px #000;
+}
+.feature-heading small {
+  display: block;
+  color: #ff4650;
+  font-size: clamp(10px, 1.5vw, 15px);
+  letter-spacing: 0.17em;
+}
+.feature-heading h2 {
+  font-size: clamp(25px, 4.7vw, 51px);
+  line-height: 0.98;
+  margin: 10px 0;
+  color: #fff;
+}
+.feature-prices {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 2.5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.feature-prices a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: clamp(9px, 1.5vw, 16px);
+  border: 1px solid #b51f29;
+  border-radius: 6px;
+  background: #08090bef;
+  color: white;
+  text-shadow: none;
+}
+.feature-prices strong {
+  font-size: clamp(13px, 2vw, 20px);
+  letter-spacing: 0.08em;
+}
+.feature-prices span {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: clamp(12px, 1.8vw, 18px);
+}
+.feature-prices del {
+  color: #aaa;
+}
+.feature-prices b {
+  position: static;
+  background: none;
+  border-radius: 0;
+  color: #ff4650;
+  font-size: inherit;
+}
+.feature-prices em {
+  font-size: clamp(8px, 1.2vw, 12px);
+  font-style: normal;
+  color: #ff9095;
+  letter-spacing: 0.08em;
+}
+.feature-prices i {
+  font-style: normal;
+  font-size: clamp(8px, 1.2vw, 12px);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  margin-top: 3px;
+  color: #fff;
+}
+@media (max-width: 600px) {
+  .feature-heading {
+    top: 2%;
+  }
+  .feature-heading h2 {
+    font-size: clamp(22px, 6.2vw, 32px);
+    margin: 6px 0;
+  }
+  .feature-prices {
+    bottom: 2%;
+    left: 3%;
+    right: 3%;
+    gap: 6px;
+  }
+  .feature-prices a {
+    padding: 8px;
+    gap: 5px;
+  }
+  .feature-prices strong {
+    font-size: 12px;
+  }
+  .feature-prices span {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .feature-prices em,
+  .feature-prices i {
+    font-size: 8px;
+  }
+}
