@@ -27,39 +27,35 @@ createIcons({
   },
 });
 const products = [
-    "Apex Yellow Rim",
-    "Goldline Wheel Edition",
-    "Emerald Motion Rim",
-    "Greenline Alloy Edition",
-    "Blue Shift Rim",
-    "Ember Brake Edition",
-    "Orange Circuit Rim",
-    "Emerald Alloy Motion",
+    "Yellow Alloy Rim",
+    "Emerald Alloy Rim",
+    "Blue Racing Rim",
+    "Orange Caliper Rim",
     "Crimson Five-Spoke",
   ],
+  productImages = [[1, 2], [3, 4, 8], [5], [6, 7], [9]],
   prices = products.map(() => 2550),
   originalPrices = products.map(() => 3300),
   finishes = [
     "Yellow multi-spoke",
-    "Yellow split-spoke",
     "Emerald multi-spoke",
-    "Green multi-spoke",
     "Blue multi-spoke",
     "Orange caliper",
-    "Orange caliper",
-    "Emerald five-spoke",
     "Red five-spoke",
   ],
   money = (n) => "Rs. " + n.toLocaleString("en-US");
 let cart;
 try {
   const saved = JSON.parse(localStorage.cart || "[]");
-  cart = Array.from({ length: products.length }, (_, i) =>
-    Number.isInteger(saved[i]) && saved[i] > 0 ? Math.min(saved[i], 99) : 0,
-  );
+  cart =
+    localStorage.getItem("catalog-version") === "chromatic-groups-v1" &&
+    saved.length === products.length
+      ? saved.map((q) => (Number.isInteger(q) && q > 0 ? Math.min(q, 99) : 0))
+      : products.map(() => 0);
 } catch {
   cart = products.map(() => 0);
 }
+localStorage.setItem("catalog-version", "chromatic-groups-v1");
 const modal = document.querySelector("dialog");
 let slide = 0;
 function show(n) {
@@ -128,8 +124,9 @@ function change(i, d) {
 }
 const wa = "https://wa.me/923139364149?text=";
 const subtotal = (items) => items.reduce((sum, q, i) => sum + q * prices[i], 0);
-function photo(i) {
-  return `<img src="/products/watch-${String(i + 1).padStart(2, "0")}.jpg" alt="${products[i]} — actual stock photo">`;
+function photo(i, angle = 0) {
+  const file = productImages[i][angle];
+  return `<img src="/products/watch-${String(file).padStart(2, "0")}.jpg" alt="${products[i]} product photo ${angle + 1}">`;
 }
 const steps = (q) =>
   `<div class=steps><button aria-label="Decrease quantity">−</button><output>${q}</output><button aria-label="Increase quantity">+</button></div>`;
@@ -139,12 +136,55 @@ function detail(i, q = 1) {
   const page = document.querySelector("main");
   page.className = "watchPage";
   const colors = finishes;
-  page.innerHTML = `<div class=crumb><a href="/#shop">← All watches</a> &nbsp; / &nbsp; ${products[i]}</div><div class=product><button class=portrait aria-label="Zoom product photo">${photo(i)}<div>＋ &nbsp; Click to zoom</div></button><div class=info><small>REAL STOCK · RIM WATCH COLLECTION</small><h1>${products[i]}</h1><h3 class="sale-prices"><del>${money(originalPrices[i])}</del><strong>${money(prices[i])}</strong><small>12.12 SALE</small></h3><p>${finishes[i]} wheel-dial watch with a black metal bracelet. Actual product photography from Chromatic Store stock.</p><div class=finish>Dial — ${colors[i]}<div>${products.map((_, j) => `<a href="${paths[j]}" aria-label="${products[j]}" class="${i === j ? "chosen" : ""}">${photo(j)}</a>`).join("")}</div></div><div class=row>Quantity ${steps(q)}</div><div class=actions><button class=outline>Add to Cart</button><button class=cta>Buy Now</button></div><p>Delivery across Pakistan · COD or advance<br>Delivery charges: Rs. 350 nationwide.</p><a href="${wa + encodeURIComponent("Please send actual photos and sizing for " + products[i])}">Ask for real photos & sizing ↗</a>
-  <details><summary>Watch details</summary><p>${"Black metal bracelet · " + colors[i] + " · Real stock image"}. Authentic Chromatic Store stock photography. Contact us to confirm availability.</p></details>
-  <details><summary>Delivery & payment</summary><p>Delivery charges are Rs. 350 nationwide. Dispatch timing is confirmed on WhatsApp. Choose cash on delivery or request advance payment instructions at checkout.</p></details>
-  <details><summary>Watch care</summary><p>Wipe gently with a dry cloth. Avoid water, perfume and direct impact.</p></details></div></div>`;
-  page.querySelector(".portrait").onclick = () =>
-    openPanel(`<div class=zoom>${photo(i)}</div>`);
+  let angle = 0;
+  const count = productImages[i].length;
+  page.innerHTML = `<div class=crumb><a href="/#shop">← All watches</a> &nbsp; / &nbsp; ${products[i]}</div><div class=product>
+    <div class=gallery><div class=portrait>
+      ${count > 1 ? '<button class="gallery-arrow gallery-prev" aria-label="Previous photo">‹</button>' : ""}
+      <button class=gallery-image aria-label="Zoom product photo">${photo(i, angle)}<span>＋ &nbsp; View photo</span></button>
+      ${count > 1 ? '<button class="gallery-arrow gallery-next" aria-label="Next photo">›</button>' : ""}
+      <span class=gallery-count></span>
+    </div>${count > 1 ? `<div class=gallery-thumbs>${productImages[i].map((_, j) => `<button class="gallery-thumb ${j === 0 ? "selected" : ""}" aria-label="View photo ${j + 1}">${photo(i, j)}</button>`).join("")}</div>` : ""}</div>
+    <div class=info><small>RIM WATCH COLLECTION</small><h1>${products[i]}</h1><h3 class="sale-prices"><del>${money(originalPrices[i])}</del><strong>${money(prices[i])}</strong><small>12.12 SALE</small></h3><p>${finishes[i]} wheel-dial watch with a black metal bracelet. Carefully finished, authentic product photography.</p><div class=row>Quantity ${steps(q)}</div><div class=actions><button class=outline>Add to Cart</button><button class=cta>Buy Now</button></div><p>Delivery across Pakistan · COD or advance<br>Delivery charges: Rs. 350 nationwide.</p><a href="${wa + encodeURIComponent("Please send actual photos and sizing for " + products[i])}">Ask for product details ↗</a>
+    <details><summary>Watch details</summary><p>Black metal bracelet · ${finishes[i]} dial. Contact us to confirm dimensions and availability.</p></details>
+    <details><summary>Delivery & payment</summary><p>Delivery charges are Rs. 350 nationwide. Rs. 500 advance is required to confirm orders; remaining amount can be paid Cash on Delivery.</p></details>
+    <details><summary>Watch care</summary><p>Wipe gently with a dry cloth. Avoid water, perfume and direct impact.</p></details></div></div>`;
+  const portrait = page.querySelector(".portrait");
+  const imageButton = page.querySelector(".gallery-image");
+  const countLabel = page.querySelector(".gallery-count");
+  const thumbs = [...page.querySelectorAll(".gallery-thumb")];
+  function setAngle(next) {
+    angle = (next + count) % count;
+    imageButton.innerHTML = `${photo(i, angle)}<span>＋ &nbsp; View photo</span>`;
+    countLabel.textContent = `${String(angle + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
+    thumbs.forEach((thumb, j) =>
+      thumb.classList.toggle("selected", j === angle),
+    );
+  }
+  setAngle(0);
+  imageButton.onclick = () =>
+    openPanel(`<div class=zoom>${photo(i, angle)}</div>`);
+  page
+    .querySelector(".gallery-prev")
+    ?.addEventListener("click", () => setAngle(angle - 1));
+  page
+    .querySelector(".gallery-next")
+    ?.addEventListener("click", () => setAngle(angle + 1));
+  thumbs.forEach((thumb, j) => (thumb.onclick = () => setAngle(j)));
+  let touchStart = 0;
+  portrait.addEventListener(
+    "touchstart",
+    (e) => (touchStart = e.changedTouches[0].clientX),
+    { passive: true },
+  );
+  portrait.addEventListener(
+    "touchend",
+    (e) => {
+      const dx = e.changedTouches[0].clientX - touchStart;
+      if (Math.abs(dx) > 45) setAngle(angle + (dx < 0 ? 1 : -1));
+    },
+    { passive: true },
+  );
   const info = page.querySelector(".info");
   const [minus, plus, add, buy] = info.querySelectorAll("button");
   function update() {
