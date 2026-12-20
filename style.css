@@ -820,3 +820,19 @@ dialog .cta[hidden] {
   background: #f4d18b;
   box-shadow: 0 0 10px #d6ae62;
 }
+.sale-hero {
+  display: flex;
+  justify-content: center;
+}
+.sale-hero a {
+  width: min(100%, 620px);
+}
+.sale-hero img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 5px;
+}
