@@ -96,7 +96,7 @@ function render() {
     if (!name.toLowerCase().includes(query.value.toLowerCase().trim())) return;
     const item = document.createElement("button");
     item.className = "hide";
-    item.innerHTML = `${photo(i)}<span class="stock-badge">REAL STOCK</span><h3>${name}</h3><p class="sale-prices"><del>${money(originalPrices[i])}</del><strong>${money(prices[i])}</strong><small>12.12 SALE</small></p>`;
+    item.innerHTML = `${photo(i)}<h3>${name}</h3><p class="sale-prices"><del>${money(originalPrices[i])}</del><strong>${money(prices[i])}</strong><small>12.12 SALE</small></p>`;
     grid.append(item);
     observer.observe(item);
     item.onclick = () => location.assign(paths[i]);

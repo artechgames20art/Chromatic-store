@@ -904,3 +904,169 @@ dialog .cta[hidden] {
   object-fit: cover;
   border-radius: 6px;
 }
+/* Chromatic brand palette: black, white and racing red. */
+.perks {
+  background: #080808;
+  border-block: 1px solid #a51e26;
+  color: #fff;
+  padding: 0;
+}
+.ticker span,
+.ticker b {
+  color: #f5f5f5;
+  text-shadow: none;
+}
+.ticker b {
+  color: #ff454d;
+}
+.ticker span[aria-hidden],
+.ticker b[aria-hidden] {
+  visibility: visible;
+}
+.campaign {
+  padding: 22px 0 54px;
+  background: #050505;
+}
+.sale-hero {
+  padding: 0 5%;
+  background: #050505;
+}
+.sale-hero a {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+  max-width: 1040px;
+  width: 100%;
+  overflow: hidden;
+  background: #101012;
+  border: 1px solid #ad242b;
+  border-radius: 8px;
+  box-shadow: 0 16px 55px #000;
+}
+.sale-hero img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.campaign-copy {
+  padding: clamp(20px, 5vw, 64px);
+  text-align: left;
+}
+.campaign-copy small {
+  display: block;
+  color: #ff5158;
+  letter-spacing: 0.16em;
+  font-size: clamp(10px, 1.3vw, 14px);
+}
+.campaign-copy h2 {
+  font-size: clamp(30px, 5vw, 66px);
+  line-height: 0.96;
+  margin: 18px 0;
+}
+.campaign-copy p {
+  font-size: clamp(17px, 2vw, 24px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.campaign-copy del {
+  color: #888;
+  font-size: 0.75em;
+}
+.campaign-copy strong {
+  color: #ff444d;
+}
+.campaign-copy > span {
+  display: inline-flex;
+  width: auto;
+  background: #e32932;
+  color: white;
+  padding: 14px 19px;
+  border: 0;
+  border-radius: 3px;
+  gap: 18px;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  margin-top: 20px;
+}
+.campaign-copy > span b {
+  position: static;
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+  font-size: 16px;
+}
+.campaign-controls button {
+  color: #ff4b54;
+}
+.campaign-dot {
+  background: #4a2628;
+}
+.campaign-dot[aria-current="true"] {
+  background: #ff414a;
+  box-shadow: 0 0 10px #d62932;
+}
+#grid button {
+  border: 1px solid #29292d;
+  background: #101012;
+}
+#grid button:hover {
+  border-color: #a9262d;
+  box-shadow: 0 8px 30px #39090c;
+}
+.sale-prices strong {
+  color: #ff454d;
+}
+.sale-prices small {
+  color: #ff6870;
+}
+.info .sale-prices strong {
+  color: #ff454d;
+}
+.stock-badge {
+  display: none;
+}
+@media (max-width: 600px) {
+  .campaign {
+    padding: 14px 0 45px;
+  }
+  .sale-hero {
+    padding: 0 4%;
+  }
+  .sale-hero a {
+    grid-template-columns: 48% 52%;
+    min-height: 205px;
+  }
+  .sale-hero img {
+    height: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .campaign-copy {
+    padding: 14px;
+  }
+  .campaign-copy h2 {
+    font-size: clamp(25px, 7vw, 38px);
+    margin: 10px 0;
+  }
+  .campaign-copy p {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .campaign-copy > span {
+    padding: 10px 12px;
+    margin-top: 7px;
+    font-size: 10px;
+  }
+  .ticker span,
+  .ticker b {
+    padding: 14px 24px;
+    font-size: 12px;
+  }
+}
