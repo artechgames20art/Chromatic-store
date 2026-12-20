@@ -1070,3 +1070,26 @@ dialog .cta[hidden] {
     font-size: 12px;
   }
 }
+/* Keep the original three generated campaign artworks unchanged. */
+.sale-hero a {
+  display: block;
+  max-width: min(620px, 92vw);
+  width: 100%;
+  margin: 0 auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.sale-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
