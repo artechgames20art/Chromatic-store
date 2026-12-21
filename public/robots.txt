@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chromatic.pk/sitemap.xml
+Sitemap: https://chromatic-pk.vercel.app/sitemap.xml
