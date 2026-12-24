@@ -1407,3 +1407,91 @@ dialog .cta[hidden] {
   color: #bbb;
   line-height: 1.7;
 }
+.car-care {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(300px, 42vw, 500px);
+  margin: 28px 7%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #383838;
+  border-radius: 12px;
+  background: #090909;
+}
+.car-care > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+.car-care:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 5, 7, 0.97) 0%,
+    rgba(4, 5, 7, 0.82) 37%,
+    rgba(4, 5, 7, 0.12) 100%
+  );
+}
+.car-care-copy {
+  max-width: 580px;
+  padding: clamp(30px, 6vw, 76px);
+}
+.car-care-copy small {
+  color: #ff5a62;
+  letter-spacing: 0.17em;
+  font-weight: 800;
+}
+.car-care-copy h2 {
+  font-size: clamp(48px, 8vw, 92px);
+  line-height: 0.95;
+  margin: 16px 0;
+}
+.car-care-copy h2 em {
+  color: var(--r);
+  font-style: normal;
+}
+.car-care-copy p {
+  max-width: 450px;
+  color: #dedede;
+  line-height: 1.7;
+  font-size: clamp(15px, 2vw, 19px);
+}
+.car-care-badge {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 11px 15px;
+  border: 1px solid #ff555d;
+  border-radius: 3px;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  background: #181012;
+}
+@media (max-width: 600px) {
+  .car-care {
+    margin: 20px 5%;
+    min-height: 360px;
+  }
+  .car-care > img {
+    object-position: 58% center;
+  }
+  .car-care:after {
+    background: linear-gradient(
+      90deg,
+      rgba(4, 5, 7, 0.96),
+      rgba(4, 5, 7, 0.66) 62%,
+      rgba(4, 5, 7, 0.22)
+    );
+  }
+  .car-care-copy {
+    padding: 32px 24px;
+  }
+}
