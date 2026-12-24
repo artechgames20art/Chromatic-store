@@ -1495,6 +1495,363 @@ dialog .cta[hidden] {
     padding: 32px 24px;
   }
 }
-.car-care-products{padding-top:44px}.car-care-products>small,.car-care-product-info>small{color:#ff5a62;letter-spacing:.14em;font-weight:800}.car-care-product{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(18px,3vw,36px);border:1px solid #303034;border-radius:12px;background:linear-gradient(145deg,#151518,#09090a)}.car-care-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}.car-care-gallery img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#050505}.car-care-product-info h3{font-size:clamp(25px,3.6vw,42px);line-height:1.15;margin:14px 0}.car-care-price{display:flex;align-items:center;gap:14px;margin:18px 0}.car-care-price del{color:#aaa;font-size:18px}.car-care-price strong{font-size:30px;color:#ff5a62}.car-care-product-info ul{padding-left:20px;color:#eee;line-height:2}.car-care-product-info .cta{display:inline-flex;margin-top:14px;padding:14px 20px;background:#e5212d;color:white;border-radius:4px;font-weight:800;text-decoration:none}.car-care-badge{text-decoration:none;color:#fff}.car-care-copy .car-care-badge{cursor:pointer}@media(max-width:760px){.car-care-product{grid-template-columns:1fr}.car-care-gallery{gap:8px}}
-.care-shipping{color:#ddd;line-height:1.6}.care-shipping strong{color:#fff}.single-care-product{margin-top:28px}
-.car-care-topbar{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,28px);min-height:58px;padding:10px 5%;background:linear-gradient(95deg,#101010,#231012 50%,#101010);border-top:1px solid #32191b;border-bottom:1px solid #4a2023;text-align:center}.car-care-topbar-tag{padding:5px 8px;background:#e5212d;color:white;border-radius:3px;font-size:10px;font-weight:900;letter-spacing:.1em}.car-care-topbar strong{font-size:14px;letter-spacing:.1em}.car-care-topbar>span:not(.car-care-topbar-tag){color:#d1d1d1;font-size:13px}.car-care-topbar>b{color:#ff6269;font-size:12px;letter-spacing:.08em;white-space:nowrap}.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.hero-car-care{display:flex;flex-direction:column;gap:3px;padding:9px 14px;border-left:2px solid #e5212d;background:linear-gradient(90deg,rgba(70,15,18,.42),transparent)}.hero-car-care span{font-size:9px;color:#ff6269;letter-spacing:.14em;font-weight:800}.hero-car-care strong{font-size:15px;color:#fff}.hero-car-care small{font-size:10px;color:#c5c5c5}.hero-car-care:hover strong{color:#ff6269}@media(max-width:600px){.car-care-topbar{justify-content:space-between;gap:6px;padding:9px 10px;min-height:52px}.car-care-topbar-tag{font-size:8px;padding:4px 5px}.car-care-topbar strong{font-size:10px;letter-spacing:.04em}.car-care-topbar>span:not(.car-care-topbar-tag){display:none}.car-care-topbar>b{font-size:9px}.hero-actions{align-items:stretch;gap:7px}.hero-actions>.cta{gap:8px;padding:12px 13px}.hero-car-care{padding:6px 9px;min-width:145px}.hero-car-care strong{font-size:12px}.hero-car-care small{font-size:9px}}
+.car-care-products {
+  padding-top: 44px;
+}
+.car-care-products > small,
+.car-care-product-info > small {
+  color: #ff5a62;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+}
+.car-care-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid #303034;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #151518, #09090a);
+}
+.car-care-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.car-care-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #050505;
+}
+.car-care-product-info h3 {
+  font-size: clamp(25px, 3.6vw, 42px);
+  line-height: 1.15;
+  margin: 14px 0;
+}
+.car-care-price {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0;
+}
+.car-care-price del {
+  color: #aaa;
+  font-size: 18px;
+}
+.car-care-price strong {
+  font-size: 30px;
+  color: #ff5a62;
+}
+.car-care-product-info ul {
+  padding-left: 20px;
+  color: #eee;
+  line-height: 2;
+}
+.car-care-product-info .cta {
+  display: inline-flex;
+  margin-top: 14px;
+  padding: 14px 20px;
+  background: #e5212d;
+  color: white;
+  border-radius: 4px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.car-care-badge {
+  text-decoration: none;
+  color: #fff;
+}
+.car-care-copy .car-care-badge {
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .car-care-product {
+    grid-template-columns: 1fr;
+  }
+  .car-care-gallery {
+    gap: 8px;
+  }
+}
+.care-shipping {
+  color: #ddd;
+  line-height: 1.6;
+}
+.care-shipping strong {
+  color: #fff;
+}
+.single-care-product {
+  margin-top: 28px;
+}
+.car-care-topbar {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 28px);
+  min-height: 58px;
+  padding: 10px 5%;
+  background: linear-gradient(95deg, #101010, #231012 50%, #101010);
+  border-top: 1px solid #32191b;
+  border-bottom: 1px solid #4a2023;
+  text-align: center;
+}
+.car-care-topbar-tag {
+  padding: 5px 8px;
+  background: #e5212d;
+  color: white;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+.car-care-topbar strong {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+.car-care-topbar > span:not(.car-care-topbar-tag) {
+  color: #d1d1d1;
+  font-size: 13px;
+}
+.car-care-topbar .car-care-topbar-action {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: center;
+  border: 0;
+  color: #ff6269;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  font-weight: 900;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.hero-car-care {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 14px;
+  border-left: 2px solid #e5212d;
+  background: linear-gradient(90deg, rgba(70, 15, 18, 0.42), transparent);
+}
+.hero-car-care span {
+  font-size: 9px;
+  color: #ff6269;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+}
+.hero-car-care strong {
+  font-size: 15px;
+  color: #fff;
+}
+.hero-car-care small {
+  font-size: 10px;
+  color: #c5c5c5;
+}
+.hero-car-care:hover strong {
+  color: #ff6269;
+}
+@media (max-width: 600px) {
+  .car-care-topbar {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 9px 10px;
+    min-height: 52px;
+  }
+  .car-care-topbar-tag {
+    width: auto;
+    flex: 0 0 auto;
+    border: 0;
+    font-size: 8px;
+    padding: 4px 5px;
+  }
+  .car-care-topbar .car-care-topbar-action {
+    width: auto;
+    flex: 0 0 auto;
+    font-size: 9px;
+  }
+  .car-care-topbar strong {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .car-care-topbar > span:not(.car-care-topbar-tag) {
+    display: none;
+  }
+  .car-care-topbar > b {
+    font-size: 9px;
+  }
+  .hero-actions {
+    align-items: stretch;
+    gap: 7px;
+  }
+  .hero-actions > .cta {
+    gap: 8px;
+    padding: 12px 13px;
+  }
+  .hero-car-care {
+    padding: 6px 9px;
+    min-width: 145px;
+  }
+  .hero-car-care strong {
+    font-size: 12px;
+  }
+  .hero-car-care small {
+    font-size: 9px;
+  }
+}
+
+/* Keep every small-screen section inside the device viewport; prevent horizontal page spill. */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+header,
+.perks,
+.car-care-topbar,
+.campaign,
+main,
+article {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.car-care-topbar span {
+  border: 0;
+  justify-content: initial;
+}
+.car-care-topbar > * {
+  position: static;
+  width: auto;
+  max-width: 100%;
+  flex: 0 1 auto;
+  border: 0;
+}
+.car-care-topbar .car-care-topbar-tag {
+  flex: 0 0 auto;
+}
+.car-care-topbar .car-care-topbar-action {
+  flex: 0 0 auto;
+}
+.car-care-topbar span {
+  width: auto;
+}
+.car-care-campaign > a {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #a9272d;
+  border-radius: 7px;
+  box-shadow: 0 18px 65px #000;
+}
+.car-care-campaign .care-slide-copy {
+  position: absolute;
+  top: 3%;
+  left: 4%;
+  right: 4%;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 12px #000;
+}
+.car-care-campaign .care-slide-copy small {
+  display: block;
+  color: #ff5962;
+  font-size: clamp(9px, 1.6vw, 15px);
+  letter-spacing: 0.22em;
+}
+.car-care-campaign .care-slide-copy small:before {
+  display: none;
+}
+.car-care-campaign .care-slide-copy h2 {
+  font:
+    900 italic clamp(27px, 6.2vw, 58px)/0.95 Manrope,
+    sans-serif;
+  margin: 10px 0 7px;
+  letter-spacing: -0.04em;
+}
+.car-care-campaign .care-slide-copy h2 em {
+  color: #ff4b55;
+}
+.car-care-campaign .care-slide-copy p {
+  margin: 0;
+  font-size: clamp(9px, 1.8vw, 16px);
+  line-height: 1.4;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #f4f4f4;
+}
+.care-slide-offer {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 3%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.5vw, 16px);
+  flex-wrap: wrap;
+  padding: clamp(8px, 1.5vw, 15px);
+  border: 1px solid #f14b52;
+  border-radius: 5px;
+  background: rgba(7, 8, 10, 0.88);
+  box-shadow: 0 5px 24px #0009;
+  text-align: center;
+}
+.care-slide-offer strong {
+  font-size: clamp(17px, 3.3vw, 32px);
+  color: #fff;
+}
+.care-slide-offer del {
+  font-size: clamp(10px, 1.8vw, 16px);
+  color: #bbb;
+}
+.care-slide-offer span {
+  width: auto;
+  flex: 0 0 auto;
+  border: 0;
+  display: inline-flex;
+  justify-content: center;
+  color: #ff6168;
+  font-size: clamp(8px, 1.4vw, 13px);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+@media (max-width: 600px) {
+  .car-care-campaign .care-slide-copy {
+    top: 3.5%;
+  }
+  .car-care-campaign .care-slide-copy small {
+    font-size: 9px;
+  }
+  .car-care-campaign .care-slide-copy h2 {
+    font-size: clamp(23px, 7vw, 36px);
+    margin: 7px 0 5px;
+  }
+  .car-care-campaign .care-slide-copy p {
+    font-size: 9px;
+  }
+  .care-slide-offer {
+    bottom: 2%;
+    gap: 6px;
+    padding: 8px 5px;
+  }
+  .care-slide-offer strong {
+    font-size: 20px;
+  }
+  .care-slide-offer del,
+  .care-slide-offer span {
+    font-size: 9px;
+  }
+}
