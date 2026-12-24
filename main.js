@@ -37,6 +37,8 @@ const products = [
     "Orange Caliper Rim",
     "Crimson Five-Spoke",
     "Emerald Split-Spoke Rim",
+    "Chromatic Car Care Duo",
+    "Chromatic Total Interior Conditioner",
   ],
   productImages = [
     [16, 17, 18],
@@ -49,9 +51,15 @@ const products = [
     [6, 7],
     [9],
     [8],
+    [0, 1],
+    [0, 1],
   ],
-  prices = [3250, 2550, 2550, 2550, 2550, 2550, 2550, 2550, 2550, 2550],
-  originalPrices = [4500, 3300, 3300, 3300, 3550, 3300, 3300, 3300, 3300, 3300],
+  prices = [
+    3250, 2550, 2550, 2550, 2550, 2550, 2550, 2550, 2550, 2550, 2550, 1399,
+  ],
+  originalPrices = [
+    4500, 3300, 3300, 3300, 3550, 3300, 3300, 3300, 3300, 3300, 3150, 1599,
+  ],
   finishes = [
     "Blue sunburst integrated bracelet",
     "Yellow multi-spoke",
@@ -69,14 +77,14 @@ let cart;
 try {
   const saved = JSON.parse(localStorage.cart || "[]");
   cart =
-    localStorage.getItem("catalog-version") === "chromatic-groups-v5" &&
+    localStorage.getItem("catalog-version") === "chromatic-groups-v6" &&
     saved.length === products.length
       ? saved.map((q) => (Number.isInteger(q) && q > 0 ? Math.min(q, 99) : 0))
       : products.map(() => 0);
 } catch {
   cart = products.map(() => 0);
 }
-localStorage.setItem("catalog-version", "chromatic-groups-v5");
+localStorage.setItem("catalog-version", "chromatic-groups-v6");
 const modal = document.querySelector("dialog");
 let slide = 0;
 function show(n) {
@@ -103,13 +111,13 @@ const observer = new IntersectionObserver((entries) =>
     if (e.isIntersecting) e.target.classList.remove("hide");
   }),
 );
-const paths = products.map(
-  (name) => "/products/" + name.toLowerCase().replaceAll(" ", "-"),
-);
+const paths = products
+  .slice(0, 10)
+  .map((name) => "/products/" + name.toLowerCase().replaceAll(" ", "-"));
 const current = paths.indexOf(location.pathname.replace(/\/$/, ""));
 function render() {
   grid.replaceChildren();
-  products.forEach((name, i) => {
+  products.slice(0, 10).forEach((name, i) => {
     if (!name.toLowerCase().includes(query.value.toLowerCase().trim())) return;
     const item = document.createElement("button");
     item.className = "hide";
@@ -145,7 +153,19 @@ function change(i, d) {
 }
 const wa = "https://wa.me/923139364149?text=";
 const subtotal = (items) => items.reduce((sum, q, i) => sum + q * prices[i], 0);
+const deliveryFee = (items) => (items[10] > 0 ? 0 : 350);
+const carCarePhotos = [
+  ["/car-care/tyre-interior-set.jpg", "/car-care/tyre-interior-detail.jpg"],
+  [
+    "/car-care/interior-conditioner.jpg",
+    "/car-care/interior-conditioner-promo.jpg",
+  ],
+];
 function photo(i, angle = 0) {
+  if (i >= 10) {
+    const src = carCarePhotos[i - 10][angle];
+    return `<img src="${src}" alt="${products[i]} product photo ${angle + 1}">`;
+  }
   const file = productImages[i][angle];
   return `<img src="/products/watch-${String(file).padStart(2, "0")}.jpg" alt="${products[i]} product photo ${angle + 1}">`;
 }
@@ -265,6 +285,18 @@ bag.onclick = () => {
     shop.scrollIntoView();
   };
 };
+document.querySelectorAll(".car-care-add").forEach((button) => {
+  button.onclick = () => change(Number(button.dataset.carCareIndex), 1);
+});
+document.querySelectorAll(".car-care-buy").forEach((button) => {
+  button.onclick = () => {
+    const index = Number(button.dataset.carCareIndex);
+    checkout(
+      products.map((_, i) => (i === index ? 1 : 0)),
+      () => modal.close(),
+    );
+  };
+});
 function checkout(items, back) {
   const lines = items.flatMap((q, i) =>
     q
@@ -274,7 +306,7 @@ function checkout(items, back) {
       : [],
   );
   openPanel(
-    `<button class=back>← Back</button><h2>Checkout</h2>${lines.join("<br>")}<h3>Subtotal · ${money(subtotal(items))}</h3><form><label>Full name<input name=customer required maxlength=45 pattern=".*\\S.*" autocomplete=name></label><label>Mobile number<input type=tel name=phone required pattern="(0|\\+?92)3[0-9]{9}" placeholder="03XXXXXXXXX" autocomplete=tel></label><label>City<input name=city required maxlength=36 pattern=".*\\S.*"></label><label>Delivery address<textarea name=address required maxlength=160 placeholder="House, street, area and landmark"></textarea></label><label>Order notes (optional)<input name=notes maxlength=90></label><fieldset><legend>Payment method</legend><label><input type=radio name=payment value="Cash on delivery" checked>Cash on delivery · Rs. 500 advance required</label><label><input type=radio name=payment value="Advance payment">Pay in full in advance</label></fieldset><p>Rs. 500 advance is required for every order, including COD. COD balance is due on delivery. For advance payment, request account details in WhatsApp. Delivery charges: Rs. 350 nationwide.</p><button class=cta>Confirm Order</button></form>`,
+    `<button class=back>← Back</button><h2>Checkout</h2>${lines.join("<br>")}<h3>Subtotal · ${money(subtotal(items))}</h3><p>Delivery · ${deliveryFee(items) === 0 ? "FREE with Car Care Duo" : money(deliveryFee(items))}</p><h3>Total · ${money(subtotal(items) + deliveryFee(items))}</h3><form><label>Full name<input name=customer required maxlength=45 pattern=".*\\S.*" autocomplete=name></label><label>Mobile number<input type=tel name=phone required pattern="(0|\\+?92)3[0-9]{9}" placeholder="03XXXXXXXXX" autocomplete=tel></label><label>City<input name=city required maxlength=36 pattern=".*\\S.*"></label><label>Delivery address<textarea name=address required maxlength=160 placeholder="House, street, area and landmark"></textarea></label><label>Order notes (optional)<input name=notes maxlength=90></label><fieldset><legend>Payment method</legend><label><input type=radio name=payment value="Cash on delivery" checked>Cash on delivery · Rs. 500 advance required</label><label><input type=radio name=payment value="Advance payment">Pay in full in advance</label></fieldset><p>Rs. 500 advance is required for every order, including COD. COD balance is due on delivery. For advance payment, request account details in WhatsApp. Delivery is Rs. 350 nationwide; Car Care Duo orders include free delivery.</p><button class=cta>Confirm Order</button></form>`,
   );
   panel.querySelector(".back").onclick = back;
   panel.querySelector("form").onsubmit = (e) => {
@@ -287,7 +319,7 @@ function checkout(items, back) {
 async function receipt(d, items, lines) {
   const id = "CS-" + Date.now().toString(36).toUpperCase(),
     date = new Date().toLocaleDateString("en-GB"),
-    total = money(subtotal(items) + 350);
+    total = money(subtotal(items) + deliveryFee(items));
   const delivery = [
     ["Name", d.customer],
     ["Phone", d.phone],
@@ -303,7 +335,7 @@ async function receipt(d, items, lines) {
     "*Order details*",
     ...lines,
     `Subtotal: ${money(subtotal(items))}`,
-    `Delivery charges: Rs. 350`,
+    `Delivery charges: ${deliveryFee(items) === 0 ? "FREE (Car Care Duo offer)" : money(deliveryFee(items))}`,
     `Total: ${total}`,
     `Payment: ${d.payment} (unpaid)`,
     "",
@@ -371,7 +403,13 @@ async function receipt(d, items, lines) {
   lines.forEach((v) => text(v));
   heading("PAYMENT");
   text("Subtotal     " + money(subtotal(items)), 35);
-  text("Delivery charges     Rs. 350", 32);
+  text(
+    "Delivery charges     " +
+      (deliveryFee(items) === 0
+        ? "FREE (Car Care Duo offer)"
+        : money(deliveryFee(items))),
+    32,
+  );
   text("Total     " + total, 42);
   text("Method: " + d.payment);
   text("Status: Unpaid");
@@ -384,7 +422,7 @@ async function receipt(d, items, lines) {
     25,
   );
   text(
-    "Total including Rs. 350 delivery: " + money(subtotal(items) + 350) + "",
+    "Total including delivery: " + money(subtotal(items) + deliveryFee(items)),
     24,
   );
   const page = document.createElement("canvas");

@@ -1855,3 +1855,32 @@ article {
     font-size: 9px;
   }
 }
+.car-care-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.car-care-actions button {
+  flex: 1 1 150px;
+  min-height: 48px;
+  font: inherit;
+  font-weight: 800;
+}
+.car-care-actions .outline {
+  border-color: #777;
+  background: #111;
+  color: #fff;
+}
+.car-care-actions .outline:hover {
+  border-color: #ff4b55;
+  color: #ff737a;
+}
+.car-care-actions .cta {
+  margin: 0;
+  padding: 12px 18px;
+  background: #e5212d;
+  color: white !important;
+  border-radius: 6px;
+  justify-content: center;
+}
