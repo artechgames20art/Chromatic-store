@@ -169,6 +169,8 @@ const carCarePhotos = [
     "/car-care/tyre-dressing-hero.jpg",
     "/car-care/tyre-dressing-original.jpg",
     "/car-care/tyre-dressing-poster.jpg",
+    "/car-care/tyre-dressing-application.jpg",
+    "/car-care/tyre-dressing-lifestyle.jpg",
   ],
 ];
 function photo(i, angle = 0) {
