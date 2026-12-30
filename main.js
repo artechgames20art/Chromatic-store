@@ -146,7 +146,6 @@ function renderCareCards() {
     observer.observe(card);
   });
 }
-renderCareCards();
 query.oninput = render;
 document.getElementById("find").onclick = () => {
   query.hidden = false;
@@ -194,6 +193,7 @@ function photo(i, angle = 0) {
   const file = productImages[i][angle];
   return `<img src="/products/watch-${String(file).padStart(2, "0")}.jpg" alt="${products[i]} product photo ${angle + 1}">`;
 }
+renderCareCards();
 const steps = (q) =>
   `<div class=steps><button aria-label="Decrease quantity">−</button><output>${q}</output><button aria-label="Increase quantity">+</button></div>`;
 function detail(i, q = 1) {
