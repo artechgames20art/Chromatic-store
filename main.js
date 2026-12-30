@@ -116,9 +116,9 @@ const observer = new IntersectionObserver((entries) =>
     if (e.isIntersecting) e.target.classList.remove("hide");
   }),
 );
-const paths = products
-  .slice(0, 10)
-  .map((name) => "/products/" + name.toLowerCase().replaceAll(" ", "-"));
+const paths = products.map(
+  (name) => "/products/" + name.toLowerCase().replaceAll(" ", "-"),
+);
 const current = paths.indexOf(location.pathname.replace(/\/$/, ""));
 function render() {
   grid.replaceChildren();
@@ -134,6 +134,19 @@ function render() {
   if (!grid.children.length) grid.textContent = "No watches found.";
 }
 render();
+function renderCareCards() {
+  const careGrid = document.getElementById("car-care-grid");
+  if (!careGrid) return;
+  [10, 12, 11].forEach((i) => {
+    const card = document.createElement("button");
+    card.className = "car-care-card hide";
+    card.innerHTML = `${photo(i)}<h3>${products[i]}</h3><p class="sale-prices"><del>${money(originalPrices[i])}</del><strong>${money(prices[i])}</strong><small>CAR CARE</small></p><span class="care-card-link">View details & photos →</span>`;
+    card.onclick = () => location.assign(paths[i]);
+    careGrid.append(card);
+    observer.observe(card);
+  });
+}
+renderCareCards();
 query.oninput = render;
 document.getElementById("find").onclick = () => {
   query.hidden = false;
@@ -189,21 +202,41 @@ function detail(i, q = 1) {
   document.querySelector(".campaign").hidden = true;
   const page = document.querySelector("main");
   page.className = "watchPage";
-  const colors = finishes;
+  const isCare = i >= 10;
+  const images = isCare ? carCarePhotos[i - 10] : productImages[i];
+  const count = images.length;
+  const detailCopy = {
+    10: {
+      label: "2 × 400 ml · CAR CARE DUO",
+      description:
+        "Gloss Tyre Dressing + Total Interior Conditioner. Includes a free applicator and free nationwide delivery.",
+      delivery: "Free delivery + free applicator",
+    },
+    11: {
+      label: "400 ml · INTERIOR CARE",
+      description:
+        "Chromatic Total Interior Conditioner. Refresh and care for your car’s interior.",
+      delivery: "Rs. 350 nationwide",
+    },
+    12: {
+      label: "400 ml · TYRE CARE",
+      description:
+        "Chromatic Gloss Tyre Dressing for a clean, dressed tyre finish.",
+      delivery: "Rs. 350 nationwide",
+    },
+  };
+  const care = detailCopy[i];
   let angle = 0;
-  const count = productImages[i].length;
-  page.innerHTML = `<div class=crumb><a href="/#shop">← All watches</a> &nbsp; / &nbsp; ${products[i]}</div><div class=product>
+  page.innerHTML = `<div class=crumb><a href="/#${isCare ? "car-care-products" : "shop"}">← ${isCare ? "All Car Care" : "All watches"}</a> &nbsp; / &nbsp; ${products[i]}</div><div class=product>
     <div class=gallery><div class=portrait>
       ${count > 1 ? '<button class="gallery-arrow gallery-prev" aria-label="Previous photo">‹</button>' : ""}
       <button class=gallery-image aria-label="Zoom product photo">${photo(i, angle)}<span>＋ &nbsp; View photo</span></button>
       ${count > 1 ? '<button class="gallery-arrow gallery-next" aria-label="Next photo">›</button>' : ""}
       <span class=gallery-count></span>
-    </div>${count > 1 ? `<div class=gallery-thumbs>${productImages[i].map((_, j) => `<button class="gallery-thumb ${j === 0 ? "selected" : ""}" aria-label="View photo ${j + 1}">${photo(i, j)}</button>`).join("")}</div>` : ""}</div>
-    <div class=info><small>RIM WATCH COLLECTION</small><h1>${products[i]}</h1><h3 class="sale-prices"><del>${money(originalPrices[i])}</del><strong>${money(prices[i])}</strong><small>12.12 SALE</small></h3><p>${finishes[i]} wheel-dial watch with a black metal bracelet. Carefully finished, authentic product photography.</p><div class=row>Quantity ${steps(q)}</div><div class=actions><button class=outline>Add to Cart</button><button class=cta>Buy Now</button></div><p>Delivery across Pakistan · COD or advance<br>Delivery charges: Rs. 350 nationwide.</p><a href="${wa + encodeURIComponent("Please send actual photos and sizing for " + products[i])}">Ask for product details ↗</a>
-    <details><summary>Watch details</summary><p>Black metal bracelet · ${finishes[i]} dial. Contact us to confirm dimensions and availability.</p></details>
-    <details><summary>Delivery & payment</summary><p>Delivery charges are Rs. 350 nationwide. Rs. 500 advance is required to confirm orders; remaining amount can be paid Cash on Delivery.</p></details>
-    <details><summary>Watch care</summary><p>Wipe gently with a dry cloth. Avoid water, perfume and direct impact.</p></details>
-    <details class=product-reviews><summary>Customer reviews</summary><p>No verified reviews have been published for this watch yet. Bought it? Share your honest feedback, name and city with us.</p><a target=_blank rel=noopener href="${wa + encodeURIComponent(`I purchased ${products[i]} from Chromatic Store and would like to share an honest review. My name and city: [your name, city]. My review: [your feedback].`)}">Share a real review on WhatsApp ↗</a></details></div></div>`;
+    </div>${count > 1 ? `<div class=gallery-thumbs>${images.map((_, j) => `<button class="gallery-thumb ${j === 0 ? "selected" : ""}" aria-label="View photo ${j + 1}">${photo(i, j)}</button>`).join("")}</div>` : ""}</div>
+    <div class=info><small>${isCare ? care.label : "RIM WATCH COLLECTION"}</small><h1>${products[i]}</h1><h3 class="sale-prices"><del>${money(originalPrices[i])}</del><strong>${money(prices[i])}</strong><small>${isCare ? "CAR CARE" : "12.12 SALE"}</small></h3><p>${isCare ? care.description : `${finishes[i]} wheel-dial watch with a black metal bracelet. Carefully finished, authentic product photography.`}</p><div class=row>Quantity ${steps(q)}</div><div class=actions><button class=outline>Add to Cart</button><button class=cta>Buy Now</button></div><p>${isCare ? care.delivery : "Delivery across Pakistan · COD or advance<br>Delivery charges: Rs. 350 nationwide."}</p>
+    ${isCare ? `<details open><summary>Product images</summary><p>Swipe the large photo or select a thumbnail to see all ${count} product photos.</p></details>` : `<details><summary>Watch details</summary><p>Black metal bracelet · ${finishes[i]} dial. Contact us to confirm dimensions and availability.</p></details><details><summary>Delivery & payment</summary><p>Delivery charges are Rs. 350 nationwide. Rs. 500 advance is required to confirm orders; remaining amount can be paid Cash on Delivery.</p></details><details><summary>Watch care</summary><p>Wipe gently with a dry cloth. Avoid water, perfume and direct impact.</p></details><details class=product-reviews><summary>Customer reviews</summary><p>No verified reviews have been published for this watch yet. Bought it? Share your honest feedback, name and city with us.</p><a target=_blank rel=noopener href="${wa + encodeURIComponent(`I purchased ${products[i]} from Chromatic Store and would like to share an honest review. My name and city: [your name, city]. My review: [your feedback].`)}">Share a real review on WhatsApp ↗</a></details>`}
+    </div></div>`;
   const portrait = page.querySelector(".portrait");
   const imageButton = page.querySelector(".gallery-image");
   const countLabel = page.querySelector(".gallery-count");
@@ -529,6 +562,10 @@ document.querySelectorAll(".campaign").forEach((campaign) => {
 if (current >= 0) {
   detail(current);
   shop.querySelector("h2").textContent = "YOU MAY ALSO LIKE";
-  grid.children[current].remove();
-  grid.classList.add("related");
+  if (current < 10) {
+    grid.children[current]?.remove();
+    grid.classList.add("related");
+  } else {
+    document.body.classList.add("care-detail-page");
+  }
 }
