@@ -39,6 +39,7 @@ const products = [
     "Emerald Split-Spoke Rim",
     "Chromatic Car Care Duo",
     "Chromatic Total Interior Conditioner",
+    "Chromatic Gloss Tyre Dressing",
   ],
   productImages = [
     [16, 17, 18],
@@ -53,12 +54,15 @@ const products = [
     [8],
     [0, 1],
     [0, 1],
+    [0, 1, 2],
   ],
   prices = [
     3250, 2550, 2550, 2550, 2550, 2550, 2550, 2550, 2550, 2550, 2550, 1399,
+    1099,
   ],
   originalPrices = [
     4500, 3300, 3300, 3300, 3550, 3300, 3300, 3300, 3300, 3300, 3150, 1599,
+    1499,
   ],
   finishes = [
     "Blue sunburst integrated bracelet",
@@ -71,20 +75,21 @@ const products = [
     "Orange caliper",
     "Red five-spoke",
     "Emerald split-spoke",
+    "Gloss tyre dressing · 400 ml",
   ],
   money = (n) => "Rs. " + n.toLocaleString("en-US");
 let cart;
 try {
   const saved = JSON.parse(localStorage.cart || "[]");
   cart =
-    localStorage.getItem("catalog-version") === "chromatic-groups-v6" &&
+    localStorage.getItem("catalog-version") === "chromatic-groups-v7" &&
     saved.length === products.length
       ? saved.map((q) => (Number.isInteger(q) && q > 0 ? Math.min(q, 99) : 0))
       : products.map(() => 0);
 } catch {
   cart = products.map(() => 0);
 }
-localStorage.setItem("catalog-version", "chromatic-groups-v6");
+localStorage.setItem("catalog-version", "chromatic-groups-v7");
 const modal = document.querySelector("dialog");
 let slide = 0;
 function show(n) {
@@ -159,6 +164,13 @@ const carCarePhotos = [
   [
     "/car-care/interior-conditioner.jpg",
     "/car-care/interior-conditioner-promo.jpg",
+  ],
+  [
+    "/car-care/tyre-dressing-hero.jpg",
+    "/car-care/tyre-dressing-original.jpg",
+    "/car-care/tyre-dressing-poster.jpg",
+    "/car-care/tyre-dressing-application.jpg",
+    "/car-care/tyre-dressing-lifestyle.jpg",
   ],
 ];
 function photo(i, angle = 0) {
