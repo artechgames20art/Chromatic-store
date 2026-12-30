@@ -483,10 +483,11 @@ async function receipt(d, items, lines) {
   }
 }
 
-const campaignTrack = document.querySelector(".campaign-track");
-if (campaignTrack) {
+document.querySelectorAll(".campaign").forEach((campaign) => {
+  const campaignTrack = campaign.querySelector(".campaign-track");
+  if (!campaignTrack) return;
   const slides = [...campaignTrack.children];
-  const dots = document.querySelector(".campaign-dots");
+  const dots = campaign.querySelector(".campaign-dots");
   let activeSlide = 0;
   slides.forEach((_, i) => {
     const dot = document.createElement("button");
@@ -504,14 +505,14 @@ if (campaignTrack) {
         dot.setAttribute("aria-current", String(n === activeSlide)),
       );
   }
-  document.querySelector(".campaign-prev").onclick = () =>
+  campaign.querySelector(".campaign-prev").onclick = () =>
     showCampaign(activeSlide - 1);
-  document.querySelector(".campaign-next").onclick = () =>
+  campaign.querySelector(".campaign-next").onclick = () =>
     showCampaign(activeSlide + 1);
   showCampaign(0);
   // The campaign carousel keeps rotating continuously, including while hovered or focused.
   setInterval(() => showCampaign(activeSlide + 1), 5000);
-}
+});
 
 if (current >= 0) {
   detail(current);
